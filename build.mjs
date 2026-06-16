@@ -628,9 +628,9 @@ function cityPageTitle(city, region, practice) {
   if (practice.slug === "dui") {
     const label = practiceSeoLabel(practice, region);
     const targetedTitles = {
-      "apex-nc": `Apex DWI Guide: Misdemeanor, Dismissal, Probation & License Issues | ${siteData.siteName}`,
+      "apex-nc": "Apex NC DWI Guide: Case Outcomes, Probation & License",
       "fuquay-varina-nc": `Fuquay-Varina DWI Guide: Court, License Checklist & Next Steps | ${siteData.siteName}`,
-      "holly-springs-nc": `Holly Springs DWI Guide: Rights, Court & License Questions | ${siteData.siteName}`,
+      "holly-springs-nc": "Holly Springs NC DWI Guide: Charges, Records & License",
       "wentzville-mo": `Wentzville DWI Guide: Court, Traffic Charges & License Hearing | ${siteData.siteName}`,
       "north-raleigh-nc": `North Raleigh DWI Guide: Raleigh Police, Wake County Court & License Issues | ${siteData.siteName}`,
       "cary-nc": `Cary DWI Guide: Lawyer Questions, Court & License Issues | ${siteData.siteName}`,
@@ -704,11 +704,11 @@ function cityPageDescription(city, region, practice) {
       "belleville-il":
         "Belleville DUI guide covering St. Clair County court, DUI charge questions, Belleville Police records, Illinois statutory summary suspension, and license consequences.",
       "apex-nc":
-        "Apex DWI guide covering dismissal questions, misdemeanor consequences, probation, restricted license issues, Apex Police records, Wake County court, and NCDMV steps.",
+        "Apex NC DWI guide covering case outcomes, dismissal factors, probation, limited driving privileges, Wake County court, police records, and NCDMV issues.",
       "fuquay-varina-nc":
         "Fuquay-Varina DWI guide covering Wake County court, Fuquay-Varina Police records, NCDMV license issues, and a practical court and license checklist.",
       "holly-springs-nc":
-        "Holly Springs DWI guide covering rights after an arrest, Wake County court, police records, license consequences, and questions to ask before court.",
+        "Holly Springs NC DWI guide covering multiple charges, arrest records, expunction questions, Wake County court, limited driving privileges, and first steps.",
       "north-raleigh-nc":
         "North Raleigh DWI guide covering Raleigh Police records, Wake County court, NCDMV license consequences, restricted license questions, and lawyer questions.",
       "cary-nc":
@@ -1320,8 +1320,8 @@ function wakeSouthwestDwiTopicLinks(currentSlug = "") {
     {
       slug: "apex-nc",
       href: "/dui/apex-nc/",
-      label: "Apex DWI dismissal and misdemeanor questions",
-      body: "Dismissal, misdemeanor exposure, probation, and restricted-license issues.",
+      label: "Apex DWI case outcomes and probation questions",
+      body: "Dismissal factors, case outcomes, probation, and limited-driving-privilege issues.",
     },
     {
       slug: "cary-nc",
@@ -1338,8 +1338,8 @@ function wakeSouthwestDwiTopicLinks(currentSlug = "") {
     {
       slug: "holly-springs-nc",
       href: "/dui/holly-springs-nc/",
-      label: "Holly Springs DWI rights and records questions",
-      body: "Rights, police records, Wake County court, and license consequences after a stop.",
+      label: "Holly Springs DWI charges and record questions",
+      body: "Multiple charges, arrest records, expunction, Wake County court, and driving privileges.",
     },
   ];
 
@@ -2567,7 +2567,7 @@ function rankingOpportunitySection(city, region, isDui, basics) {
     },
     "apex-nc": {
       eyebrow: "Consequences and probation context",
-      title: "Apex DWI probation, dismissal, misdemeanor, and restricted-license questions.",
+      title: "What affects Apex DWI case outcomes, probation, and driving privileges?",
       intro:
         "People searching for Apex DWI dismissal, misdemeanor exposure, probation, or restricted-license issues are usually trying to understand what can happen after the stop. North Carolina DWI cases can involve Wake County court, punishment levels, probation conditions, a NCDMV license issue, and possible limited-driving-privilege questions.",
       cards: [
@@ -2592,8 +2592,8 @@ function rankingOpportunitySection(city, region, isDui, basics) {
           "Useful defense-resource questions include what police records, video, chemical-test evidence, witness details, release paperwork, and NCDMV notices should be gathered before court.",
         ],
         [
-          "Case outcomes and updates",
-          "Possible outcomes depend on the facts, evidence, punishment level, prior history, and current North Carolina law, so readers should verify official sources before relying on old articles or forum posts.",
+          "Case outcomes",
+          "Dismissal, negotiated resolution, trial, sentencing, and license outcomes depend on the facts, admissible evidence, punishment level, prior history, and current North Carolina law. No guide can predict an individual result.",
         ],
         [
           "Spanish-language searches",
@@ -3024,26 +3024,34 @@ function rankingOpportunitySection(city, region, isDui, basics) {
       ],
     },
     "holly-springs-nc": {
-      eyebrow: "Holly Springs DWI rights context",
-      title: "Holly Springs DWI rights, records, court, and license questions.",
+      eyebrow: "Holly Springs DWI next steps",
+      title: "What matters after a Holly Springs DWI arrest or multiple charges?",
       intro:
-        "People searching for Holly Springs DWI rights are usually trying to understand what to save, what not to miss, and which offices may matter after a stop. The practical path is to keep the police paperwork, confirm the Wake County court date, and separate NCDMV license issues from the criminal case.",
+        "People searching for Holly Springs DWI rights, multiple charges, record removal, or license help are usually trying to understand what to save and what must be handled first. Keep the police and release paperwork, confirm the Wake County court date, and treat NCDMV consequences as a separate track.",
       cards: [
         [
-          "Right to legal advice",
-          "A reader should not rely on court staff, police, or this guide for legal advice. A licensed North Carolina attorney can explain rights and options for the specific facts.",
+          "Immediate first steps",
+          "Save the citation, release paperwork, court date, chemical-test or refusal documents, towing information, and every NCDMV notice. Confirm the court date from the official notice before relying on a search result.",
+        ],
+        [
+          "Multiple DWI charges",
+          "A prior impaired-driving conviction can affect sentencing analysis. North Carolina's limited-driving-privilege statute also considers prior convictions and unresolved impaired-driving charges, so the dates, dispositions, and exact charges need individual review.",
+        ],
+        [
+          "Limited driving privilege",
+          "North Carolina law permits a court-issued limited driving privilege only when statutory requirements are met. Eligibility can depend on prior history, punishment level, assessment, revocation type, and other case facts.",
+        ],
+        [
+          "Arrest record and expunction",
+          "North Carolina courts explain that some dismissed charges or not-guilty results may qualify for expunction. A conviction is a different question, and eligibility depends on the applicable statute and complete record.",
         ],
         [
           "Records and evidence",
           "Holly Springs Police records, video references, chemical-test paperwork, witness details, towing records, or crash reports may matter depending on what happened.",
         ],
         [
-          "Court date",
-          "The official Wake County court notice should control the court date, location, and appearance requirements.",
-        ],
-        [
-          "License questions",
-          "NCDMV consequences can move separately from court, so civil revocation and limited-driving-privilege questions should be tracked early.",
+          "Wake County court",
+          "The official Wake County court notice should control the date, location, case number, and appearance requirements.",
         ],
       ],
       sources: [
@@ -3054,6 +3062,14 @@ function rankingOpportunitySection(city, region, isDui, basics) {
         {
           label: "NCDMV license suspension",
           href: "https://www.ncdot.gov/dmv/license-id/license-suspension/Pages/",
+        },
+        {
+          label: "NCGS 20-179.3 limited driving privilege",
+          href: "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_20/GS_20-179.3.pdf",
+        },
+        {
+          label: "North Carolina Judicial Branch expunction guidance",
+          href: "https://www.nccourts.gov/help-topics/court-records/expunctions",
         },
       ],
     },
@@ -3192,6 +3208,14 @@ function targetedDuiFaqs(city, region, basics) {
       {
         q: "Can an Apex DWI affect work, school, or transportation?",
         a: "Yes. Even before a case is resolved, a DWI can create transportation, insurance, employment, school, and family-logistics problems, especially if license consequences or probation conditions are involved.",
+      },
+      {
+        q: "What affects Apex DWI case outcomes?",
+        a: "Possible outcomes depend on the stop, arrest, admissible evidence, testing, witnesses, video, prior history, punishment-level factors, and court rulings. A page can explain the process but cannot predict dismissal, trial, sentencing, or license results.",
+      },
+      {
+        q: "Can I get a limited driving privilege after an Apex DWI?",
+        a: "North Carolina law allows a court to issue a limited driving privilege in qualifying situations. Eligibility depends on the type of revocation, prior history, punishment level, assessment requirements, timing, and other statutory conditions.",
       },
       {
         q: "What if I searched in Spanish for Apex DWI help?",
@@ -3431,8 +3455,8 @@ function targetedDuiFaqs(city, region, basics) {
   if (city.slug === "holly-springs-nc") {
     return [
       {
-        q: "What rights should I think about after a Holly Springs DWI?",
-        a: "Important questions may include whether to make statements, how chemical-test evidence was handled, what records should be requested, and how court and license deadlines interact. A licensed North Carolina attorney can apply those rights to the facts.",
+        q: "What should I do first after a Holly Springs DWI arrest?",
+        a: "Save the citation, release paperwork, court date, Holly Springs Police information, chemical-test or refusal documents, towing records, and every NCDMV notice. Confirm the Wake County court date from the official notice.",
       },
       {
         q: "Where do Holly Springs DWI records usually start?",
@@ -3441,6 +3465,18 @@ function targetedDuiFaqs(city, region, basics) {
       {
         q: "Can a Holly Springs DWI create NCDMV license issues?",
         a: "Yes. North Carolina DWI cases can involve license consequences separately from the court case, so NCDMV notices and limited-driving-privilege questions should be tracked early.",
+      },
+      {
+        q: "How can multiple DWI charges affect a Holly Springs case?",
+        a: "A prior impaired-driving conviction can affect sentencing analysis. North Carolina's limited-driving-privilege statute also considers prior convictions and unresolved impaired-driving charges, so the dates, dispositions, and exact charges should be reviewed individually.",
+      },
+      {
+        q: "Can a Holly Springs DWI arrest record be expunged?",
+        a: "North Carolina courts explain that some dismissed charges or not-guilty results may qualify for expunction. A conviction is different, and eligibility depends on the governing statute and the person's complete record.",
+      },
+      {
+        q: "Can I seek a limited driving privilege after a Holly Springs DWI?",
+        a: "A court-issued limited driving privilege may be available only when North Carolina statutory requirements are met. Prior history, punishment level, assessment, revocation type, and timing can matter.",
       },
     ];
   }

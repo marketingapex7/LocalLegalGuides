@@ -2397,9 +2397,9 @@ export const siteData = {
         },
       ],
       cityTopics: [
-        { slug: "apex-nc", focus: "Dismissal, misdemeanor exposure, probation, and restricted-license questions." },
+        { slug: "apex-nc", focus: "Case outcomes, dismissal factors, probation, and limited-driving-privilege questions." },
         { slug: "cary-nc", focus: "Lawyer-selection questions, Wake County court context, and Cary Police records." },
-        { slug: "holly-springs-nc", focus: "Rights after an arrest, police records, and license consequences." },
+        { slug: "holly-springs-nc", focus: "Multiple charges, arrest records, expunction questions, and limited driving privileges." },
         { slug: "fuquay-varina-nc", focus: "Court and license checklist with local records steps." },
         { slug: "knightdale-nc", focus: "Knightdale Police records, license consequences, and Spanish-language search context." },
         { slug: "north-raleigh-nc", focus: "Raleigh Police records, Wake County court, and restricted-license questions." },
