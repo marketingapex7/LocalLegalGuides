@@ -425,6 +425,20 @@ function personalInjuryPractice() {
   return practiceBySlug.get("personal-injury");
 }
 
+function practiceDisplayLabel(practice) {
+  return practice.slug === "personal-injury" ? "Car Accident & Injury" : practice.label;
+}
+
+function practiceDisplayTitle(practice) {
+  return practice.slug === "personal-injury" ? "Car Accident and Injury Legal Guide" : practice.title;
+}
+
+function practiceDisplaySummary(practice) {
+  return practice.slug === "personal-injury"
+    ? "Car crashes, crash reports, insurance documents, medical records, and local injury deadlines."
+    : practice.summary;
+}
+
 function personalInjuryCityEntries() {
   const practice = personalInjuryPractice();
   return siteData.regions.flatMap((region) =>
@@ -674,7 +688,7 @@ function cityPageTitle(city, region, practice) {
     "cary-nc": `Cary Car Accident and Personal Injury Guide: Reports, Insurance & Deadlines | ${siteData.siteName}`,
     "holly-springs-nc": `Holly Springs Car Accident and Personal Injury Guide: Reports & Insurance | ${siteData.siteName}`,
     "fuquay-varina-nc": `Fuquay-Varina Car Accident and Personal Injury Guide | ${siteData.siteName}`,
-    "edwardsville-il": `Edwardsville Personal Injury Guide: Accident Reports, Insurance & Deadlines | ${siteData.siteName}`,
+    "edwardsville-il": `Edwardsville Car Accident and Injury Guide: Reports & Deadlines | ${siteData.siteName}`,
     "collinsville-il": `Collinsville Car Accident and Personal Injury Guide: Reports & Claims | ${siteData.siteName}`,
     "manchester-mo": `Manchester Car Accident and Personal Injury Guide: Reports & Insurance | ${siteData.siteName}`,
   };
@@ -683,7 +697,7 @@ function cityPageTitle(city, region, practice) {
     return targetedPiTitles[city.slug];
   }
 
-  return `${city.name}, ${region.stateCode} Car Accident and Personal Injury Guide | ${siteData.siteName}`;
+  return `${city.name}, ${region.stateCode} Car Accident and Injury Guide | ${siteData.siteName}`;
 }
 
 function cityPageDescription(city, region, practice) {
@@ -763,24 +777,24 @@ function cityPageDescription(city, region, practice) {
 
   const targetedPiDescriptions = {
     "edwardsville-il":
-      "Edwardsville personal injury and car accident guide covering accident reports, insurance calls, medical documentation, Madison County court context, local roads, and claim deadlines.",
+      "Edwardsville car accident and injury guide covering accident reports, insurance calls, medical documentation, Madison County court context, local roads, and claim deadlines.",
     "apex-nc":
-      "Apex car accident and personal injury guide covering crash reports, insurance calls, medical documentation, Wake County court context, local roads, and what to do after an accident.",
+      "Apex car accident and injury guide covering crash reports, insurance calls, medical documentation, Wake County court context, local roads, and what to do after an accident.",
     "cary-nc":
-      "Cary car accident and personal injury guide covering crash reports, insurance documents, medical records, Wake County court context, and claim deadlines.",
+      "Cary car accident and injury guide covering crash reports, insurance documents, medical records, Wake County court context, and claim deadlines.",
     "holly-springs-nc":
-      "Holly Springs car accident and personal injury guide covering crash reports, medical documentation, insurance calls, Wake County court context, and local records.",
+      "Holly Springs car accident and injury guide covering crash reports, medical documentation, insurance calls, Wake County court context, and local records.",
     "fuquay-varina-nc":
-      "Fuquay-Varina car accident and personal injury guide covering crash reports, insurance documents, medical records, Wake County court context, and local records.",
+      "Fuquay-Varina car accident and injury guide covering crash reports, insurance documents, medical records, Wake County court context, and local records.",
     "collinsville-il":
-      "Collinsville car accident and personal injury guide covering accident reports, insurance calls, medical documentation, court context, and claim deadlines.",
+      "Collinsville car accident and injury guide covering accident reports, insurance calls, medical documentation, court context, and claim deadlines.",
     "manchester-mo":
-      "Manchester car accident and personal injury guide covering crash reports, insurance calls, medical documentation, St. Louis County court context, and claim deadlines.",
+      "Manchester car accident and injury guide covering crash reports, insurance calls, medical documentation, St. Louis County court context, and claim deadlines.",
   };
 
   return compactDescription(
     targetedPiDescriptions[city.slug] ??
-      `${city.name} car accident and personal injury guide covering crash or incident reports, insurance documents, medical records, claim deadlines, and official sources.`
+      `${city.name} car accident and injury guide covering crash or incident reports, insurance documents, medical records, claim deadlines, and official sources.`
   );
 }
 
@@ -847,7 +861,7 @@ function documentChecklist(isDui) {
 }
 
 function documentChecklistSection(isDui) {
-  const title = isDui ? "Documents to gather after a DUI or DWI arrest." : "Documents to gather after an injury.";
+  const title = isDui ? "Documents to gather after a DUI or DWI arrest." : "Documents to gather after a car accident or injury.";
   const intro = isDui
     ? "These records can help readers understand the court, license, records, and vehicle issues that may move on separate tracks."
     : "These records can help readers organize insurance, medical, liability, and damages questions before deadlines become urgent.";
@@ -876,7 +890,7 @@ function processTimeline(isDui) {
         "Sentencing or license reinstatement steps",
       ]
     : [
-        "Incident or crash",
+        "Crash or incident",
         "Medical treatment",
         "Police or incident report",
         "Insurance claim",
@@ -907,12 +921,12 @@ function cityLocalFlavor(city, region, isDui) {
   }
 
   if (city.slug === "edwardsville-il") {
-    return "This guide focuses on injury claims connected to Edwardsville roads, businesses, public property, and Madison County civil court filings. It is designed to help readers identify where reports, court records, and insurance-related documents may come from.";
+    return "This guide focuses on car accident and injury claims connected to Edwardsville roads, businesses, public property, and Madison County civil court filings. It is designed to help readers identify where reports, court records, and insurance-related documents may come from.";
   }
 
   return isDui
     ? `This guide focuses on ${stateBasics(region).duiName} cases connected to ${city.name} and nearby ${region.name} communities, including stops handled by city police, county agencies, or state officers on local roads and commuter routes.`
-    : `This guide focuses on injury claims connected to ${city.name} roads, businesses, public property, and local court filings. It is designed to help readers identify where reports, court records, and insurance-related documents may come from.`;
+    : `This guide focuses on car accident and injury claims connected to ${city.name} roads, businesses, public property, and local court filings. It is designed to help readers identify where reports, court records, and insurance-related documents may come from.`;
 }
 
 function cityRoadContext(city, isDui) {
@@ -979,7 +993,7 @@ function heroTitleForCity(city, region, isDui, basics) {
     return `Arrested for ${basics.duiName} in ${city.name}, ${region.stateCode}? What to Do Next.`;
   }
 
-  return `Injured in ${city.name}, ${region.stateCode}? What to Do Before Talking to Insurance.`;
+  return `Car Accident in ${city.name}, ${region.stateCode}? What to Do Before Talking to Insurance.`;
 }
 
 function heroIntroForCity(city, region, isDui, basics) {
@@ -987,13 +1001,13 @@ function heroIntroForCity(city, region, isDui, basics) {
     return `A ${basics.duiName} arrest can trigger two separate problems: the criminal court case and the driver's license consequences. This guide explains the local process, common deadlines, court location, police agencies, and questions to ask before speaking with a ${basics.duiName} attorney.`;
   }
 
-  return "After a crash, fall, or injury, the first steps matter. This guide explains how to document the accident, where reports may come from, what deadlines may apply, and when it may make sense to speak with a personal injury attorney.";
+  return "After a car accident, fall, or other injury, the first steps matter. This guide explains how to document the crash or incident, where reports may come from, what deadlines may apply, and when it may make sense to speak with a car accident or personal injury attorney.";
 }
 
 function firstStepsSection({ city, region, isDui, basics }) {
   const title = isDui
     ? `If you were just arrested for ${basics.duiName} in ${city.name}`
-    : `If you were injured in ${city.name}`;
+    : `If you were hurt in a car accident in ${city.name}`;
   const steps = isDui
     ? [
         "Write down everything you remember while it is fresh.",
@@ -1009,7 +1023,7 @@ function firstStepsSection({ city, region, isDui, basics }) {
         "Do not give a recorded statement without understanding your rights.",
         "Do not accept a quick settlement before knowing the full injury impact.",
         "Track missed work, medical bills, pain, limitations, and transportation costs.",
-        "Talk with a personal injury attorney if injuries, medical bills, disputed fault, or insurance pressure are involved.",
+        "Talk with a car accident or personal injury attorney if injuries, medical bills, disputed fault, or insurance pressure are involved.",
       ];
 
   return `<section class="section section-fast" id="start-here">
@@ -1040,7 +1054,7 @@ function whatHappensNextSection({ city, region, isDui, basics }) {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">What happens next</p>
-        <h2>${escapeHtml(isDui ? `After a ${basics.duiName} arrest, you may be dealing with more than one problem.` : "After an injury, the claim can start before you feel ready.")}</h2>
+        <h2>${escapeHtml(isDui ? `After a ${basics.duiName} arrest, you may be dealing with more than one problem.` : "After a car accident or injury, the claim can start before you feel ready.")}</h2>
         <p>${escapeHtml(
           isDui
             ? `${city.name} cases can involve the local court, the arresting agency, and the state license agency at the same time.`
@@ -1073,12 +1087,12 @@ function whenToCallLawyerSection({ city, region, isDui, basics }) {
   return `<section class="section section-attorney-question" id="when-to-call-lawyer">
     <div class="container split-grid">
       <div class="section-head">
-        <p class="eyebrow">${escapeHtml(isDui ? `When to call a ${basics.duiName} lawyer` : "When to call an injury lawyer")}</p>
-        <h2>${escapeHtml(isDui ? `When talking to ${articleFor(city.name)} ${city.name} ${basics.duiName} attorney may make sense.` : `When talking to ${articleFor(city.name)} ${city.name} personal injury attorney may make sense.`)}</h2>
+        <p class="eyebrow">${escapeHtml(isDui ? `When to call a ${basics.duiName} lawyer` : "When to call a car accident lawyer")}</p>
+        <h2>${escapeHtml(isDui ? `When talking to ${articleFor(city.name)} ${city.name} ${basics.duiName} attorney may make sense.` : `When talking to ${articleFor(city.name)} ${city.name} car accident or injury attorney may make sense.`)}</h2>
         <p>${escapeHtml(
           isDui
             ? `${basics.duiName} is serious, and legal advice is strongly recommended before you make court or license decisions that could affect the outcome.`
-            : "Personal injury claims can be affected by evidence, insurance strategy, deadlines, medical proof, liens, and release language."
+            : "Car accident and injury claims can be affected by evidence, insurance strategy, deadlines, medical proof, liens, and release language."
         )}</p>
       </div>
       <ul class="checklist-grid">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
@@ -1168,7 +1182,7 @@ function questionsToAskAttorneySection({ city, region, isDui, basics }) {
     <div class="container split-grid">
       <div class="section-head">
         <p class="eyebrow">Questions to ask an attorney</p>
-        <h2>${escapeHtml(isDui ? `Questions to ask before hiring a ${basics.duiName} lawyer in ${city.name}.` : `Questions to ask before hiring a personal injury lawyer in ${city.name}.`)}</h2>
+        <h2>${escapeHtml(isDui ? `Questions to ask before hiring a ${basics.duiName} lawyer in ${city.name}.` : `Questions to ask before hiring a car accident or injury lawyer in ${city.name}.`)}</h2>
         <p>These questions help readers have a more useful consultation without turning this guide into legal advice or a lawyer ranking page.</p>
       </div>
       <ul class="checklist-grid">${questions.map((question) => `<li>${escapeHtml(question)}</li>`).join("")}</ul>
@@ -1309,6 +1323,41 @@ function duiInternalLinksSection(city, region, practice) {
             ? `<a class="related-card compact-related-card" href="${pathForPracticeCity("personal-injury", city.slug)}">${escapeHtml(city.name)} personal injury guide</a>`
             : ""
         }
+        ${nearbyLinks}
+      </div>
+    </div>
+  </section>`;
+}
+
+function personalInjuryInternalLinksSection(city, region) {
+  const nearbyLinks = region.cities
+    .filter((nearby) => nearby.slug !== city.slug)
+    .slice(0, 6)
+    .map(
+      (nearby) =>
+        `<a class="related-card compact-related-card" href="${pathForPracticeCity("personal-injury", nearby.slug)}">${escapeHtml(
+          `${nearby.name} car accident and injury guide`
+        )}</a>`
+    )
+    .join("");
+  const matchingDuiLink = regionHasPractice(region, "dui")
+    ? `<a class="related-card compact-related-card" href="${pathForPracticeCity("dui", city.slug)}">${escapeHtml(
+        `${city.name} ${practiceSeoLabel(duiPractice(), region)} guide`
+      )}</a>`
+    : "";
+
+  return `<section class="section section-alt" id="injury-internal-links">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Related car accident links</p>
+        <h2>Keep researching ${escapeHtml(city.name)} and nearby injury guides.</h2>
+        <p>Use these internal links to compare nearby city pages, return to the car accident and injury hub, or switch to the matching DUI/DWI guide when a crash also involved an impaired-driving arrest.</p>
+      </div>
+      <div class="related-grid">
+        <a class="related-card compact-related-card" href="/personal-injury/">Car accident and injury hub</a>
+        <a class="related-card compact-related-card" href="/personal-injury/locations/">All injury locations</a>
+        <a class="related-card compact-related-card" href="${clusterHref(region)}">${escapeHtml(region.name)} cluster</a>
+        ${matchingDuiLink}
         ${nearbyLinks}
       </div>
     </div>
@@ -3128,48 +3177,111 @@ function rankingOpportunitySection(city, region, isDui, basics) {
 function personalInjuryOpportunitySection(city, region, isDui) {
   if (isDui) return "";
 
-  if (city.slug === "edwardsville-il") {
-    return `<section class="section section-alt" id="ranking-opportunity">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Edwardsville injury search context</p>
-        <h2>Edwardsville personal injury questions before talking to insurance.</h2>
-        <p>People searching for personal injury help in Edwardsville are often trying to understand medical documentation, insurance calls, crash reports, missed work, and whether a Madison County filing deadline could matter later.</p>
-      </div>
-      <div class="card-grid three-up">
-        <article class="info-card"><h3>Insurance adjuster questions</h3><p>Before giving a recorded statement or signing a release, organize claim numbers, adjuster letters, photos, medical bills, wage records, and any repair estimate or total-loss paperwork.</p></article>
-        <article class="info-card"><h3>Madison County crash reports</h3><p>If Edwardsville Police handled the scene, the city police department may be the starting point. If the crash happened on an interstate, county road, or outside city limits, Madison County Sheriff or Illinois State Police may be involved.</p></article>
-        <article class="info-card"><h3>Local accident corridors</h3><p>Route 157, Route 159, I-55, I-70, I-255, Governors' Parkway, Troy Road, downtown Edwardsville, and SIUE-area traffic are useful local context for reports and insurance questions.</p></article>
-        <article class="info-card"><h3>Medical documentation</h3><p>Emergency room records, urgent-care notes, follow-up treatment, therapy records, prescriptions, mileage, and work restrictions can all matter if the injury claim is disputed.</p></article>
-        <article class="info-card"><h3>Government-property warning</h3><p>Claims involving a public vehicle, sidewalk, school, county property, courthouse area, or public employee may involve different notice rules or shorter practical deadlines.</p></article>
-        <article class="info-card"><h3>Should I talk to insurance?</h3><p>Insurance contact is common after a crash, but recorded statements, broad medical authorizations, and quick settlement offers should be reviewed carefully before decisions are made.</p></article>
-      </div>
-      <div class="source-chip-row">
-        <a href="https://www.cityofedwardsville.com/217/Police" target="_blank" rel="noopener noreferrer">Source: Edwardsville Police</a>
-        <a href="https://www.madisoncountyil.gov/departments/circuit_clerk/index.php" target="_blank" rel="noopener noreferrer">Source: Madison County Circuit Clerk</a>
-        <a href="https://isp.illinois.gov/" target="_blank" rel="noopener noreferrer">Source: Illinois State Police</a>
-      </div>
-    </div>
-  </section>`;
-  }
+  const court = courtForCity(city, region, personalInjuryPractice());
+  const localData = duiLocalDataFor(city);
+  const roads = cityRoadContext(city, false);
+  const roadSentence = roads.length
+    ? `${listPhrase(roads.slice(0, 6))} are useful local context for crash-report, repair, and insurance questions.`
+    : `${city.name} claims should be organized around the exact crash location, responding agency, photos, medical records, and insurance paperwork rather than a generic county search.`;
+  const configs = {
+    "edwardsville-il": {
+      eyebrow: "Edwardsville car accident search context",
+      title: "Edwardsville car accident and injury questions before talking to insurance.",
+      intro:
+        "People searching for injury help in Edwardsville are often trying to understand medical documentation, insurance calls, crash reports, missed work, and whether a Madison County filing deadline could matter later.",
+      reportTitle: "Madison County crash reports",
+      reportBody:
+        "If Edwardsville Police handled the scene, the city police department may be the starting point. If the crash happened on an interstate, county road, or outside city limits, Madison County Sheriff or Illinois State Police may be involved.",
+      roadBody:
+        "Route 157, Route 159, I-55, I-70, I-255, Governors' Parkway, Troy Road, downtown Edwardsville, and SIUE-area traffic are useful local context for reports and insurance questions.",
+      sources: [
+        { label: "Edwardsville Police", href: "https://www.cityofedwardsville.com/217/Police" },
+        { label: "Madison County Circuit Clerk", href: "https://www.madisoncountyil.gov/departments/circuit_clerk/index.php" },
+        { label: "Illinois State Police", href: "https://isp.illinois.gov/" },
+      ],
+    },
+    "apex-nc": {
+      eyebrow: "Apex car accident search context",
+      title: "Apex car accident questions after a crash or injury.",
+      intro:
+        "People searching for car accident help in Apex are often trying to organize medical care, insurance calls, crash reports, and whether Wake County court deadlines could matter later.",
+      reportTitle: "Apex crash and incident reports",
+      reportBody:
+        "If Apex Police handled the scene, the department may be the starting point for a local report. If the incident happened outside town limits, Wake County or North Carolina State Highway Patrol may be involved.",
+      roadBody: roadSentence,
+      sources: [
+        { label: "Apex Police Department", href: "https://www.apexnc.org/261/Police-Department" },
+        { label: "North Carolina Judicial Branch - Wake County", href: "https://www.nccourts.gov/locations/wake-county" },
+      ],
+    },
+    "cary-nc": {
+      eyebrow: "Cary car accident search context",
+      title: "Cary car accident reports, insurance documents, and injury deadlines.",
+      intro:
+        "Cary car accident searches often involve a local police report, the public crash-data path, medical documentation, insurance claim numbers, and Wake County civil-court context.",
+      reportTitle: "Cary crash report path",
+      reportBody:
+        localData?.crash_context?.summary ??
+        "If Cary Police handled the scene, the department may be the starting point for crash-report and records questions.",
+      roadBody: roadSentence,
+      sources: [
+        { label: "Town of Cary Police", href: "https://www.carync.gov/services-publications/police" },
+        localData?.crash_context?.source_url
+          ? { label: localData.crash_context.source_name ?? "Cary Police crash data", href: localData.crash_context.source_url }
+          : null,
+        { label: "North Carolina Judicial Branch - Wake County", href: "https://www.nccourts.gov/locations/wake-county" },
+      ].filter(Boolean),
+    },
+    "holly-springs-nc": {
+      eyebrow: "Holly Springs car accident search context",
+      title: "Holly Springs car accident records, insurance calls, and Wake County deadlines.",
+      intro:
+        "Holly Springs injury searches usually need a practical sequence: confirm the responding agency, preserve medical and repair records, and keep Wake County filing questions visible if the claim does not resolve.",
+      reportTitle: "Holly Springs report source",
+      reportBody:
+        "If Holly Springs Police handled the crash or incident, that department may be the starting point for local report questions. If the scene was outside town limits, verify whether a county or state agency responded.",
+      roadBody: roadSentence,
+      sources: [
+        { label: "Holly Springs Police Department", href: "https://www.hollyspringsnc.gov/318/Police" },
+        { label: "North Carolina Judicial Branch - Wake County", href: "https://www.nccourts.gov/locations/wake-county" },
+      ],
+    },
+    "fuquay-varina-nc": {
+      eyebrow: "Fuquay-Varina car accident search context",
+      title: "Fuquay-Varina car accident documents and insurance next steps.",
+      intro:
+        "Fuquay-Varina car accident searches are usually about records, medical documentation, insurance calls, and whether Wake County civil deadlines may matter if settlement talks stall.",
+      reportTitle: "Fuquay-Varina report source",
+      reportBody:
+        "If Fuquay-Varina Police handled the scene, that department may be the starting point for local report questions. If the crash happened outside town limits, confirm the exact responding agency before requesting records.",
+      roadBody: roadSentence,
+      sources: [
+        { label: "Fuquay-Varina Police Department", href: "https://www.fuquay-varina.org/223/Police" },
+        { label: "North Carolina Judicial Branch - Wake County", href: "https://www.nccourts.gov/locations/wake-county" },
+      ],
+    },
+  };
 
-  if (city.slug !== "apex-nc") return "";
+  const config = configs[city.slug];
+  if (!config) return "";
 
   return `<section class="section section-alt" id="ranking-opportunity">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Apex injury search context</p>
-        <h2>Apex personal injury questions after a crash or accident.</h2>
-        <p>People searching for personal injury help in Apex are often trying to organize medical care, insurance calls, crash reports, and whether Wake County court deadlines could matter later.</p>
+        <p class="eyebrow">${escapeHtml(config.eyebrow)}</p>
+        <h2>${escapeHtml(config.title)}</h2>
+        <p>${escapeHtml(config.intro)}</p>
       </div>
       <div class="card-grid three-up">
-        <article class="info-card"><h3>Crash and incident reports</h3><p>If Apex Police handled the scene, the department may be the starting point for a local report. If the incident happened outside town limits, Wake County or North Carolina State Highway Patrol may be involved.</p></article>
+        <article class="info-card"><h3>${escapeHtml(config.reportTitle)}</h3><p>${escapeHtml(config.reportBody)}</p></article>
         <article class="info-card"><h3>Insurance pressure</h3><p>Insurance adjusters may ask for recorded statements, broad medical authorizations, or quick settlement decisions before the full injury picture is clear.</p></article>
-        <article class="info-card"><h3>Local road context</h3><p>U.S. 64, NC 55, Apex Peakway, Salem Street, and Ten Ten Road are useful roadway context for report, records, and insurance questions.</p></article>
+        <article class="info-card"><h3>Local crash context</h3><p>${escapeHtml(config.roadBody)}</p></article>
+        <article class="info-card"><h3>Medical documentation</h3><p>Emergency room records, urgent-care notes, follow-up treatment, therapy records, prescriptions, mileage, and work restrictions can all matter if the injury claim is disputed.</p></article>
+        <article class="info-card"><h3>Wake County court context</h3><p>${escapeHtml(`${court.name} is the civil court reference used for ${city.name} injury pages, but many claims resolve through insurance before a lawsuit is filed.`)}</p></article>
+        <article class="info-card"><h3>Government-property warning</h3><p>${escapeHtml(`Claims involving a public vehicle, public sidewalk, school, county property, courthouse area, or public employee in ${city.name} may involve different notice rules or shorter practical deadlines.`)}</p></article>
       </div>
       <div class="source-chip-row">
-        <a href="https://www.apexnc.org/261/Police-Department" target="_blank" rel="noopener noreferrer">Source: Apex Police Department</a>
-        <a href="https://www.nccourts.gov/locations/wake-county" target="_blank" rel="noopener noreferrer">Source: North Carolina Judicial Branch - Wake County</a>
+        ${config.sources.map((source) => `<a href="${escapeHtml(source.href)}" target="_blank" rel="noopener noreferrer">Source: ${escapeHtml(source.label)}</a>`).join("")}
       </div>
     </div>
   </section>`;
@@ -3629,30 +3741,105 @@ function targetedDuiFaqs(city, region, basics) {
 }
 
 function targetedPersonalInjuryFaqs(city, region) {
-  if (city.slug !== "edwardsville-il") return [];
+  const court = courtForCity(city, region, personalInjuryPractice());
+  const questionsBySlug = {
+    "edwardsville-il": [
+      {
+        q: "Should I talk to insurance after an Edwardsville accident?",
+        a: "You may need to communicate with an insurer, but recorded statements, broad medical authorizations, and quick settlement offers should be handled carefully, especially when injuries, missed work, or disputed fault are involved.",
+      },
+      {
+        q: "Where might an Edwardsville crash report come from?",
+        a: "If Edwardsville Police handled the scene, the city police department may be the starting point. If the crash happened outside city limits or on an interstate, Madison County Sheriff or Illinois State Police may be involved.",
+      },
+      {
+        q: "What medical documents should I keep for an Edwardsville injury claim?",
+        a: "Keep emergency room records, urgent-care notes, follow-up treatment, therapy records, prescriptions, bills, work restrictions, mileage, and any letters from insurers or medical providers.",
+      },
+      {
+        q: "Do Madison County injury claims always go to court?",
+        a: "No. Many claims resolve through insurance, but Madison County court context can matter if settlement fails, liability is disputed, or a lawsuit becomes necessary before a deadline expires.",
+      },
+    ],
+    "apex-nc": [
+      {
+        q: "Where do Apex car accident reports usually start?",
+        a: "If Apex Police handled the scene, Apex Police may be the starting point for report questions. If the crash happened outside town limits or on a state route, Wake County or North Carolina State Highway Patrol may also matter.",
+      },
+      {
+        q: "Should I give a recorded statement after an Apex crash?",
+        a: "Recorded statements can affect disputed fault, injury causation, and claim value. It is wise to understand the request before giving a statement or signing broad medical authorizations.",
+      },
+      {
+        q: "What should I save after an Apex car accident?",
+        a: "Save photos, videos, the report number, medical records, bills, repair estimates, claim numbers, adjuster letters, wage-loss records, and names of witnesses or responding officers.",
+      },
+      {
+        q: "Does every Apex injury claim go to Wake County court?",
+        a: "No. Many claims resolve through insurance. Wake County court context matters if settlement fails, fault is disputed, or a lawsuit has to be filed before a deadline expires.",
+      },
+    ],
+    "cary-nc": [
+      {
+        q: "Where do Cary car accident reports usually start?",
+        a: "If Cary Police handled the scene, Cary Police resources or Cary's public crash-data path may help identify report details. The exact responding agency still controls where a report request should start.",
+      },
+      {
+        q: "Why does Cary crash data matter for an injury claim?",
+        a: "Crash data can help identify location, timing, and report context, but an injury claim still depends on medical records, fault evidence, insurance coverage, and the specific facts of the crash.",
+      },
+      {
+        q: "What should I avoid after a Cary crash?",
+        a: "Avoid losing photos, deleting insurer messages, ignoring follow-up treatment, signing releases too quickly, or assuming the insurer has all medical and wage-loss information.",
+      },
+      {
+        q: "Can a Cary car accident claim involve Wake County court?",
+        a: `Yes, ${court.name} is the civil court reference used for Cary injury pages if a lawsuit becomes necessary, though many claims resolve through insurance before filing.`,
+      },
+    ],
+    "holly-springs-nc": [
+      {
+        q: "Where do Holly Springs accident reports usually start?",
+        a: "If Holly Springs Police handled the crash or incident, the department may be the starting point. If a county or state agency responded, the report path can be different.",
+      },
+      {
+        q: "What should I gather before calling insurance after a Holly Springs crash?",
+        a: "Gather photos, report details, medical records, bills, repair estimates, claim numbers, witness names, and any written messages from insurers before making claim decisions.",
+      },
+      {
+        q: "Can a Holly Springs injury claim involve a government notice issue?",
+        a: "Possibly. Crashes or injuries involving public vehicles, public property, sidewalks, schools, or government employees may have different notice rules or shorter practical deadlines.",
+      },
+      {
+        q: "Does a Holly Springs injury claim always become a lawsuit?",
+        a: "No. Many claims resolve through insurance, but Wake County court context can matter if settlement fails, fault is disputed, or a filing deadline is approaching.",
+      },
+    ],
+    "fuquay-varina-nc": [
+      {
+        q: "Where do Fuquay-Varina car accident reports usually start?",
+        a: "If Fuquay-Varina Police handled the scene, the police department may be the starting point. If the crash happened outside town limits, confirm the responding agency before requesting records.",
+      },
+      {
+        q: "What documents matter after a Fuquay-Varina car accident?",
+        a: "Useful documents include the crash report or report number, photos, medical records, bills, wage-loss records, repair estimates, claim numbers, insurer letters, and witness information.",
+      },
+      {
+        q: "Should I settle quickly after a Fuquay-Varina crash?",
+        a: "A quick settlement can be risky if treatment is ongoing, fault is disputed, wage loss is unclear, or the release is broader than expected.",
+      },
+      {
+        q: "Can Wake County court matter for a Fuquay-Varina injury claim?",
+        a: `Yes, ${court.name} is the civil court reference used for Fuquay-Varina injury pages if a lawsuit becomes necessary, though many claims resolve through insurance first.`,
+      },
+    ],
+  };
 
-  return [
-    {
-      q: "Should I talk to insurance after an Edwardsville accident?",
-      a: "You may need to communicate with an insurer, but recorded statements, broad medical authorizations, and quick settlement offers should be handled carefully, especially when injuries, missed work, or disputed fault are involved.",
-    },
-    {
-      q: "Where might an Edwardsville crash report come from?",
-      a: "If Edwardsville Police handled the scene, the city police department may be the starting point. If the crash happened outside city limits or on an interstate, Madison County Sheriff or Illinois State Police may be involved.",
-    },
-    {
-      q: "What medical documents should I keep for an Edwardsville injury claim?",
-      a: "Keep emergency room records, urgent-care notes, follow-up treatment, therapy records, prescriptions, bills, work restrictions, mileage, and any letters from insurers or medical providers.",
-    },
-    {
-      q: "Do Madison County injury claims always go to court?",
-      a: "No. Many claims resolve through insurance, but Madison County court context can matter if settlement fails, liability is disputed, or a lawsuit becomes necessary before a deadline expires.",
-    },
-  ];
+  return questionsBySlug[city.slug] ?? [];
 }
 
 function cityToc(isDui, region, hasLocalDuiData = false, hasRankingOpportunity = false) {
-  const lawyerLabel = isDui ? `${region.stateCode === "IL" ? "DUI" : "DWI"} lawyer` : "injury lawyer";
+  const lawyerLabel = isDui ? `${region.stateCode === "IL" ? "DUI" : "DWI"} lawyer` : "car accident lawyer";
   const items = [
     ["Start here", "#start-here"],
     ["What happens next", "#what-happens-next"],
@@ -3696,10 +3883,10 @@ function attorneyQuestionSection({ city, region, isDui, basics }) {
   const stateArticle = articleFor(region.state);
   const title = isDui
     ? `Do I need a ${basics.duiName} attorney in ${city.name}?`
-    : `Do I need a personal injury attorney in ${city.name}?`;
+    : `Do I need a car accident or injury attorney in ${city.name}?`;
   const intro = isDui
     ? `${basics.duiName} is a serious offense that can carry serious consequences if it is not handled correctly. People often search for "${city.name} DUI attorney" even when ${region.state} uses ${basics.duiName} as the formal offense name. Because a case can affect criminal penalties, driving privileges, insurance, employment, commercial driving status, immigration status, or a professional license, seeking legal advice from a licensed ${region.state} attorney is strongly recommended.`
-    : `A personal injury claim can have serious financial and legal consequences if deadlines, evidence, medical documentation, insurance issues, or settlement terms are handled incorrectly. People often consider talking with ${articleFor(city.name)} ${city.name} personal injury attorney when injuries are serious, fault is disputed, medical bills are growing, an insurer asks for a recorded statement, or a government vehicle or public property may be involved. Seeking legal advice from a licensed ${region.state} attorney is strongly recommended before making decisions that could affect a claim.`;
+    : `A car accident or injury claim can have serious financial and legal consequences if deadlines, evidence, medical documentation, insurance issues, or settlement terms are handled incorrectly. People often consider talking with ${articleFor(city.name)} ${city.name} car accident or injury attorney when injuries are serious, fault is disputed, medical bills are growing, an insurer asks for a recorded statement, or a government vehicle or public property may be involved. Seeking legal advice from a licensed ${region.state} attorney is strongly recommended before making decisions that could affect a claim.`;
   const cards = isDui
     ? [
         ["Criminal consequences", `${basics.duiName} cases can involve criminal court, plea options, sentencing conditions, fines, probation terms, and local court procedures.`],
@@ -3715,7 +3902,7 @@ function attorneyQuestionSection({ city, region, isDui, basics }) {
     ? `This page does not recommend a specific lawyer and is not legal advice. It is meant to help you identify the local court, police agency, and license contacts that may matter before you contact ${stateArticle} ${region.state} ${
         basics.duiName === "DUI" ? "DUI attorney" : `${basics.duiName} or DUI attorney`
       }.`
-    : `This page does not recommend a specific lawyer and is not legal advice. It is meant to help you identify the local court, records, and insurance context that may matter before you contact ${stateArticle} ${region.state} personal injury attorney.`;
+    : `This page does not recommend a specific lawyer and is not legal advice. It is meant to help you identify the local court, records, and insurance context that may matter before you contact ${stateArticle} ${region.state} car accident or injury attorney.`;
 
   return `<section class="section section-attorney-question" id="attorney-question">
     <div class="container">
@@ -4160,13 +4347,13 @@ function cityShell(city, region, practice) {
         "ofallon-mo",
         "belleville-il",
       ].includes(city.slug)) ||
-    (!isDui && ["apex-nc", "edwardsville-il"].includes(city.slug));
-  const caseName = isDui ? basics.duiName : "personal injury";
+    (!isDui && ["apex-nc", "cary-nc", "holly-springs-nc", "fuquay-varina-nc", "edwardsville-il"].includes(city.slug));
+  const caseName = isDui ? basics.duiName : "car accident and injury";
   const quickActions = quickActionCards({ city, region, court, licenseOffice, isDui, basics });
   const title = heroTitleForCity(city, region, isDui, basics);
   const intro = heroIntroForCity(city, region, isDui, basics);
   const sponsor = activeSponsor(packageInfo);
-  const practiceSponsorLabel = isDui ? practiceSeoLabel(practice, region) : practice.label;
+  const practiceSponsorLabel = isDui ? practiceSeoLabel(practice, region) : practiceDisplayLabel(practice);
   const heroSponsorCta = `Contact Featured ${practiceSponsorLabel} Sponsor`;
   const mapQuery = isDui
     ? `${city.name} ${region.stateCode} police courthouse driver services`
@@ -4302,7 +4489,7 @@ function cityShell(city, region, practice) {
   ].filter(Boolean);
   const breadcrumbs = [
     { name: "Home", href: "/" },
-    { name: practice.title, href: `/${practice.slug}/` },
+    { name: practiceDisplayTitle(practice), href: `/${practice.slug}/` },
     { name: region.name, href: clusterHref(region) },
     { name: city.name, href: pathForPracticeCity(practice.slug, city.slug) },
   ];
@@ -4311,7 +4498,7 @@ function cityShell(city, region, practice) {
   <section class="hero city-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">${escapeHtml(region.state)} | ${escapeHtml(practice.label)}</p>
+        <p class="eyebrow">${escapeHtml(region.state)} | ${escapeHtml(practiceDisplayLabel(practice))}</p>
         <h1>${escapeHtml(title)}</h1>
         <p class="lede">${escapeHtml(intro)}</p>
         <p class="hero-note">${escapeHtml(cityLocalFlavor(city, region, isDui))}</p>
@@ -4574,7 +4761,7 @@ function cityShell(city, region, practice) {
 
   ${wakeSouthwestDwiInternalLinksSection(city, region, isDui)}
 
-  ${isDui ? duiInternalLinksSection(city, region, practice) : ""}
+  ${isDui ? duiInternalLinksSection(city, region, practice) : personalInjuryInternalLinksSection(city, region)}
 
   <section class="section section-alt" id="related-guides">
     <div class="container">
@@ -4710,7 +4897,7 @@ function practicePage(practice) {
     .map((region) => {
       const cities = region.cities
         .map((city) => {
-          const label = isDui ? `${city.name}, ${region.stateCode} ${practiceSeoLabel(practice, region)}` : city.name;
+          const label = isDui ? `${city.name}, ${region.stateCode} ${practiceSeoLabel(practice, region)}` : `${city.name}, ${region.stateCode} car accident guide`;
           return `<a class="city-link" href="${pathForPracticeCity(practice.slug, city.slug)}">${escapeHtml(label)}</a>`;
         })
         .join("");
@@ -4727,9 +4914,9 @@ function practicePage(practice) {
   return `<section class="hero hero-tight">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">${escapeHtml(practice.label)}</p>
-        <h1>${escapeHtml(practice.title)}</h1>
-        <p class="lede">${escapeHtml(practice.summary)}</p>
+        <p class="eyebrow">${escapeHtml(practiceDisplayLabel(practice))}</p>
+        <h1>${escapeHtml(practiceDisplayTitle(practice))}</h1>
+        <p class="lede">${escapeHtml(practiceDisplaySummary(practice))}</p>
       </div>
       <aside class="hero-card">
         <div class="hero-card-header">
@@ -4737,7 +4924,7 @@ function practicePage(practice) {
           <span class="pill pill-muted">City-by-city</span>
         </div>
         <p class="note">
-          Choose a city to see the relevant court, agency, deadline, and official source links.
+          Choose a city to see the relevant court, agency, deadline, records, and official source links.
         </p>
         ${
           isDui
@@ -4763,8 +4950,8 @@ function practicePage(practice) {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Featured car accident and injury guides</p>
-        <h2>Priority personal injury pages to crawl first.</h2>
-        <p>These city guides now get direct links from the personal injury hub and locations index, with car accident, crash report, insurance, and claim-document language.</p>
+        <h2>Priority car accident and injury pages to crawl first.</h2>
+        <p>These city guides now get direct links from the car accident and injury hub and locations index, with crash report, insurance, and claim-document language.</p>
       </div>
       <div class="related-grid">${priorityPersonalInjuryGuideLinks()}</div>
     </div>
@@ -4797,9 +4984,9 @@ function practicePage(practice) {
       : `<section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Personal injury resources</p>
+        <p class="eyebrow">Car accident resources</p>
         <h2>Crash reports, injury deadlines, and claim documents.</h2>
-        <p>These source-backed resources give Google and readers a clearer path into car accident and personal injury topics before they choose a city guide.</p>
+        <p>These source-backed resources give Google and readers a clearer path into car accident and injury topics before they choose a city guide.</p>
       </div>
       <div class="related-grid">
         <a class="related-card compact-related-card" href="/resources/north-carolina-car-accident-report-guide/">North Carolina car accident report guide</a>
@@ -4827,9 +5014,9 @@ function practicePage(practice) {
       : `<section class="section section-alt">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Personal injury locations</p>
+        <p class="eyebrow">Car accident locations</p>
         <h2>Browse every car accident and injury city guide by state.</h2>
-        <p>These state sections create a direct crawl path to every personal injury city page and use car accident, crash report, insurance, and claim-document language.</p>
+        <p>These state sections create a direct crawl path to every injury city page and use car accident, crash report, insurance, and claim-document language.</p>
       </div>
       ${groupedPersonalInjuryLocationSections({ compact: true })}
     </div>
@@ -4896,11 +5083,11 @@ function personalInjuryLocationsPage() {
   return `<section class="hero hero-tight">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Personal injury locations</p>
+        <p class="eyebrow">Car accident locations</p>
         <h1>Car Accident and Personal Injury Guides by City</h1>
-        <p class="lede">Browse personal injury city guides by state, region, crash-report path, insurance-document questions, and local court market.</p>
+        <p class="lede">Browse car accident and injury city guides by state, region, crash-report path, insurance-document questions, and local court market.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/personal-injury/">Personal injury hub</a>
+          <a class="button button-primary" href="/personal-injury/">Car accident and injury hub</a>
           <a class="button button-secondary" href="/sitemap.xml">Main sitemap</a>
         </div>
       </div>
@@ -4909,7 +5096,7 @@ function personalInjuryLocationsPage() {
           <span class="pill">${entries.length} city guides</span>
           <span class="pill pill-muted">${siteData.regions.length} regions</span>
         </div>
-        <p class="note">Every personal injury city page has a self-referencing canonical URL and is included in the main sitemap.</p>
+        <p class="note">Every car accident and injury city page has a self-referencing canonical URL and is included in the main sitemap.</p>
       </aside>
     </div>
   </section>
@@ -4927,7 +5114,7 @@ function personalInjuryLocationsPage() {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">All locations</p>
-        <h2>State and regional personal injury guide index.</h2>
+        <h2>State and regional car accident and injury guide index.</h2>
       </div>
       ${groupedPersonalInjuryLocationSections()}
     </div>
@@ -4940,10 +5127,10 @@ function homePage() {
   const practiceCards = siteData.practiceAreas
     .map(
       (practice) => `<a class="practice-card" href="/${practice.slug}/">
-        <span class="eyebrow">${escapeHtml(practice.label)}</span>
-        <h3>${escapeHtml(practice.title)}</h3>
-        <p>${escapeHtml(practice.summary)}</p>
-        <span class="text-link">Browse ${escapeHtml(practice.label)} guides</span>
+        <span class="eyebrow">${escapeHtml(practiceDisplayLabel(practice))}</span>
+        <h3>${escapeHtml(practiceDisplayTitle(practice))}</h3>
+        <p>${escapeHtml(practiceDisplaySummary(practice))}</p>
+        <span class="text-link">Browse ${escapeHtml(practiceDisplayLabel(practice))} guides</span>
       </a>`
     )
     .join("");
@@ -4960,7 +5147,7 @@ function homePage() {
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="/dui/locations/">Browse DUI/DWI guides</a>
-          <a class="button button-secondary" href="/personal-injury/locations/">Browse injury guides</a>
+          <a class="button button-secondary" href="/personal-injury/locations/">Browse car accident guides</a>
         </div>
       </div>
       <aside class="hero-card">
@@ -4970,7 +5157,7 @@ function homePage() {
         </div>
         <dl class="stat-grid">
           <dt>Markets</dt><dd>Illinois, Missouri, North Carolina</dd>
-          <dt>Practice areas</dt><dd>DUI + Personal Injury</dd>
+          <dt>Practice areas</dt><dd>DUI + Car Accident & Injury</dd>
           <dt>City pages</dt><dd>${cityCount} cities in the current map</dd>
           <dt>Sources</dt><dd>State law and court references</dd>
         </dl>
@@ -4997,13 +5184,13 @@ function homePage() {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Car accident crawl path</p>
-        <h2>Recently Published Personal Injury Guides</h2>
+        <h2>Recently Published Car Accident Guides</h2>
         <p>Priority city guides for car accident, crash report, insurance, and injury claim searches, grouped into a new locations index for easier discovery.</p>
       </div>
       <div class="related-grid">${recentPersonalInjuryGuideLinks(18)}</div>
       <div class="hero-actions">
         <a class="button button-primary" href="/personal-injury/locations/">Browse all injury city guides</a>
-        <a class="button button-secondary" href="/personal-injury/">View personal injury hub</a>
+        <a class="button button-secondary" href="/personal-injury/">View car accident hub</a>
       </div>
     </div>
   </section>
@@ -6145,15 +6332,15 @@ function renderCityPage(city, region, practice) {
 function renderPracticePage(practice) {
   const route = `/${practice.slug}/`;
   const isDui = practice.slug === "dui";
-  const title = isDui ? `DUI and DWI Guides by City | ${siteData.siteName}` : `${practice.title} by City | ${siteData.siteName}`;
+  const title = isDui ? `DUI and DWI Guides by City | ${siteData.siteName}` : `Car Accident and Injury Guides by City | ${siteData.siteName}`;
   const description = compactDescription(
     isDui
       ? "Browse DUI and DWI guides by city, state, and region with local court, police, license, deadline, and official source information."
-      : `${practice.summary} Browse city-specific court, agency, deadline, and official source information.`
+      : "Browse car accident and injury guides by city with crash reports, insurance documents, medical records, court context, deadlines, and official source links."
   );
   const breadcrumbs = [
     { name: "Home", href: "/" },
-    { name: practice.title, href: route },
+    { name: practiceDisplayTitle(practice), href: route },
   ];
 
   return pageShell({
