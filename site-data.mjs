@@ -28,9 +28,11 @@ const expansionSponsorPackages = Object.fromEntries(
     ["springfield-suburban-ring-mo", "5 Missouri city pages for one selected practice area"],
     ["kansas-city-northland-mo", "5 Missouri city pages for one selected practice area"],
     ["guilford-county-triad-nc", "5 North Carolina DWI city pages"],
+    ["forsyth-county-nc", "5 North Carolina DWI city pages"],
     ["new-hanover-coastal-nc", "5 North Carolina DWI city pages"],
     ["eastern-jackson-county-mo", "5 Missouri DWI city pages"],
     ["jasper-county-joplin-mo", "5 Missouri DWI city pages"],
+    ["st-francois-county-mo", "5 Missouri DWI city pages"],
     ["cabarrus-county-nc", "5 North Carolina DWI city pages"],
     ["durham-orange-triangle-nc", "4 North Carolina DWI city pages"],
   ].map(([slug, coverageLabel]) => [slug, makeAvailableSponsorPackage(coverageLabel)])
@@ -226,6 +228,15 @@ const orangeCountyCourt = office({
   href: "https://www.nccourts.gov/locations/orange-county/orange-county-courthouse",
 });
 
+const forsythCountyCourt = office({
+  name: "Forsyth County Courthouse",
+  address: "175 N. Chestnut Street, Winston-Salem, NC 27101",
+  phone: "(336) 779-6300",
+  hours: "Monday-Friday, 8:00 am-5:00 pm; clerk's office opens at 8:30 am. Confirm current courthouse hours before visiting.",
+  courtSystem: "North Carolina Judicial Branch - Forsyth County",
+  href: "https://www.nccourts.gov/locations/forsyth-county/forsyth-county-courthouse",
+});
+
 const easternJacksonCountyCourt = office({
   name: "Eastern Jackson County Courthouse",
   address: "308 W. Kansas Avenue, Independence, MO 64050",
@@ -251,6 +262,15 @@ const jasperJoplinCourt = office({
   hours: "Monday-Friday, 8:30 am-4:30 pm, with a midday lunch closure; confirm current hours before visiting.",
   courtSystem: "29th Judicial Circuit Court",
   href: "https://jaspercountycourts.org/contact-us",
+});
+
+const stFrancoisCountyCourt = office({
+  name: "St. Francois County Circuit Court",
+  address: "1 North Washington Street, Farmington, MO 63640",
+  phone: "(573) 756-4551",
+  hours: "Monday-Friday, 8:00 am-4:30 pm; confirm current court hours before visiting.",
+  courtSystem: "24th Judicial Circuit",
+  href: "https://www.sfcgov.org/circuit-clerk/",
 });
 
 const stLouisCountyLicense = office({
@@ -562,6 +582,40 @@ const expansionRegions = [
     ],
   },
   {
+    slug: "st-francois-county-mo",
+    name: "St. Francois County",
+    state: "Missouri",
+    stateCode: "MO",
+    practiceSlugs: ["dui"],
+    teaser: "Farmington, Park Hills, Bonne Terre, Desloge, and Leadwood DWI guides tied to St. Francois County court and Lead Belt traffic corridors.",
+    urgentDeadline: {
+      headline: "St. Francois County DWI cases need county-court and Missouri DOR deadlines tracked separately.",
+      body: "The criminal case generally points toward the 24th Judicial Circuit in Farmington, while the license side can involve Missouri Department of Revenue procedures on a separate track.",
+    },
+    regionHighlights: [
+      { title: "Lead Belt county identity", body: "Farmington gives the package a clear county-seat anchor, while Park Hills, Bonne Terre, Desloge, and Leadwood add nearby city intent." },
+      { title: "Different from St. Louis suburbs", body: "U.S. 67, Route 8, Route 32, and Route 47 create a rural/suburban traffic pattern that is not the same as the existing St. Charles, St. Louis County, or Jefferson County clusters." },
+      { title: "Useful attorney territory", body: "A Farmington-area DWI attorney can understand this as one sellable county package instead of scattered small-town placements." },
+    ],
+    processNotes: [
+      { label: "Court", title: "Farmington is the court anchor", body: "Readers should match the court notice to St. Francois County Circuit Court resources before relying on city-level police records." },
+      { label: "License", title: "Missouri DOR timing runs separately", body: "An over-the-limit case can require a DOR administrative hearing request within 15 days, while a refusal has its own circuit-court petition route." },
+      { label: "Records", title: "Police, sheriff, and highway patrol can split the paperwork", body: "The report source depends on whether a municipal department, St. Francois County deputies, or Missouri State Highway Patrol handled the stop or crash." },
+    ],
+    court: stFrancoisCountyCourt,
+    licenseOffice: stLouisCountyLicense,
+    sharedEnforcement: [
+      police("St. Francois County Sheriff's Office", "1550 Doubet Road, Farmington, MO 63640", "(573) 756-3252", "https://www.sfcgov.org/sheriff/", "County law-enforcement contact for sheriff-handled records, countywide questions, and incidents outside municipal jurisdiction.", "County Sheriff"),
+    ],
+    cities: [
+      city({ slug: "farmington-mo", name: "Farmington", agency: "Farmington Police Department", police: police("Farmington Police Department", "310 Sainte Genevieve Avenue, Farmington, MO 63640", "(573) 756-6686", "https://farmington-mo.gov/", "For Farmington police reports, crash records, and county-seat enforcement questions; confirm current records procedures before visiting."), dui_local_data: duiData({ summary: "Farmington is the St. Francois County seat, so local DWI questions often combine city police records with county-court logistics in the same downtown area.", sourceName: "City of Farmington", sourceUrl: "https://farmington-mo.gov/", roads: ["U.S. 67", "Missouri Route 32", "Karsch Boulevard", "Columbia Street", "High Street"], jurisdictions: [jurisdiction("Farmington Police Department", "Municipal police", "Handles city traffic stops and police records inside Farmington."), jurisdiction("St. Francois County Sheriff's Office", "County sheriff", "May be involved outside city limits or in county matters."), jurisdiction("Missouri State Highway Patrol", "State patrol", "May handle highway and state-route enforcement.")] }) }),
+      city({ slug: "park-hills-mo", name: "Park Hills", agency: "Park Hills Police Department", police: police("Park Hills Police Department", "8 Municipal Drive, Park Hills, MO 63601", "(573) 431-3122", "https://www.parkhillsmo.net/", "For Park Hills police reports, crash records, and local enforcement questions; confirm the current records contact before visiting."), dui_local_data: duiData({ summary: "Park Hills sits near U.S. 67 and Route 8, so DWI records questions can involve city police, county deputies, or highway-patrol paperwork depending on the stop location.", sourceName: "City of Park Hills", sourceUrl: "https://www.parkhillsmo.net/", roads: ["U.S. 67", "Missouri Route 8", "St. Joe Drive", "West Main Street", "Flat River Drive"], jurisdictions: [jurisdiction("Park Hills Police Department", "Municipal police", "Handles city traffic stops and local crash reports."), jurisdiction("St. Francois County Sheriff's Office", "County sheriff", "May be involved outside city limits or in county matters."), jurisdiction("Missouri State Highway Patrol", "State patrol", "May handle U.S. 67 and state-route enforcement.")] }) }),
+      city({ slug: "bonne-terre-mo", name: "Bonne Terre", agency: "Bonne Terre Police Department", police: police("Bonne Terre Police Department", "118 N. Allen Street, Bonne Terre, MO 63628", "(573) 358-2254", "https://bonneterre.net/", "For Bonne Terre police reports, crash records, and city enforcement questions; confirm current records procedures before visiting."), dui_local_data: duiData({ summary: "Bonne Terre is a northern St. Francois County city where DWI paperwork can involve city, county, or state-patrol records depending on whether the stop happened on local streets or major routes.", sourceName: "City of Bonne Terre", sourceUrl: "https://bonneterre.net/", roads: ["U.S. 67", "Missouri Route 47", "Benham Street", "Division Street", "Berry Road"], jurisdictions: [jurisdiction("Bonne Terre Police Department", "Municipal police", "Handles city traffic stops and local police records."), jurisdiction("St. Francois County Sheriff's Office", "County sheriff", "May be involved outside city limits or in county matters."), jurisdiction("Missouri State Highway Patrol", "State patrol", "May handle highway and state-route enforcement.")] }) }),
+      city({ slug: "desloge-mo", name: "Desloge", agency: "Desloge Police Department", police: police("Desloge Police Department", "1000 N. Desloge Drive, Desloge, MO 63601", "(573) 431-1462", "https://www.desloge.com/", "For Desloge police reports, crash records, and local enforcement questions; confirm the current records contact before visiting."), dui_local_data: duiData({ summary: "Desloge sits close to Park Hills and Bonne Terre traffic corridors, so the city guide separates local police records from the shared Farmington court path.", sourceName: "City of Desloge", sourceUrl: "https://www.desloge.com/", roads: ["U.S. 67", "Missouri Route 8", "Desloge Drive", "Walnut Street", "Chestnut Street"], jurisdictions: [jurisdiction("Desloge Police Department", "Municipal police", "Handles city traffic stops and local police records."), jurisdiction("St. Francois County Sheriff's Office", "County sheriff", "May be involved outside city limits or in county matters."), jurisdiction("Missouri State Highway Patrol", "State patrol", "May handle U.S. 67 and state-route enforcement.")] }) }),
+      city({ slug: "leadwood-mo", name: "Leadwood", agency: "Leadwood Police Department", police: police("Leadwood Police Department", "708 Bank Street, Leadwood, MO 63653", "(573) 562-7411", "https://leadwoodmo.org/", "For Leadwood police reports, crash records, and local enforcement questions; confirm current records procedures before visiting."), dui_local_data: duiData({ summary: "Leadwood adds a smaller-city St. Francois County page where readers need county-court context plus agency-specific records guidance.", sourceName: "City of Leadwood", sourceUrl: "https://leadwoodmo.org/", roads: ["Missouri Route 8", "Missouri Route 47", "Main Street", "Mill Street", "West Main Street"], jurisdictions: [jurisdiction("Leadwood Police Department", "Municipal police", "Handles local traffic stops and city police records when the department handled the incident."), jurisdiction("St. Francois County Sheriff's Office", "County sheriff", "May be involved outside city limits or in county matters."), jurisdiction("Missouri State Highway Patrol", "State patrol", "May handle highway and state-route enforcement.")] }) }),
+    ],
+  },
+  {
     slug: "lincoln-county-growth-corridor-mo",
     name: "Lincoln County Growth Corridor",
     state: "Missouri",
@@ -776,6 +830,48 @@ const expansionRegions = [
       city({ slug: "jamestown-nc", name: "Jamestown", agency: "Guilford County Sheriff's Office District 3", police: police("Guilford County Sheriff's Office District 3", "211 Hillstone Drive, Jamestown, NC 27282", "(336) 641-6691", "https://www.guilfordcountync.gov/government/sheriffs-office/services", "Jamestown readers should confirm whether Guilford County deputies, High Point Police, or another agency handled the report.", "County Sheriff"), courtOverride: guilfordHighPointCourt, dui_local_data: duiData({ summary: "The Guilford County Sheriff's Office lists District 3 in Jamestown as a patrol district office serving its geographical area.", sourceName: "Guilford County Sheriff's Office services", sourceUrl: "https://www.guilfordcountync.gov/government/sheriffs-office/services", roads: ["Main Street", "Guilford College Road", "East Fork Road", "Mackay Road", "I-74"], jurisdictions: [jurisdiction("Guilford County Sheriff's Office", "County sheriff", "Primary county agency for many Jamestown-area records questions."), jurisdiction("High Point Police Department", "Municipal police", "May be relevant near High Point jurisdictional boundaries."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle highway enforcement.")] }) }),
       city({ slug: "summerfield-nc", name: "Summerfield", agency: "Guilford County Sheriff's Office District 1", police: police("Guilford County Sheriff's Office District 1", "7504 Summerfield Road, Summerfield, NC 27358", "(336) 641-2300", "https://www.guilfordcountync.gov/government/sheriffs-office/services", "Summerfield readers should start with the Guilford County Sheriff's Office district contact when deputies handled the stop or report.", "County Sheriff"), dui_local_data: duiData({ summary: "The Guilford County Sheriff's Office lists District 1 in Summerfield as one of its patrol district offices.", sourceName: "Guilford County Sheriff's Office services", sourceUrl: "https://www.guilfordcountync.gov/government/sheriffs-office/services", roads: ["U.S. 220", "N.C. 150", "Summerfield Road", "Scalesville Road", "I-73"], jurisdictions: [jurisdiction("Guilford County Sheriff's Office", "County sheriff", "Primary county agency for many Summerfield-area records questions."), jurisdiction("Greensboro Police Department", "Municipal police", "May be relevant near Greensboro boundaries."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle highway enforcement.")] }) }),
       city({ slug: "stokesdale-nc", name: "Stokesdale", agency: "Guilford County Sheriff's Office District 1", police: police("Guilford County Sheriff's Office District 1", "7504 Summerfield Road, Summerfield, NC 27358", "(336) 641-2300", "https://www.guilfordcountync.gov/government/sheriffs-office/services", "Stokesdale readers should confirm whether Guilford County deputies or state patrol handled the stop or report.", "County Sheriff"), dui_local_data: duiData({ summary: "Stokesdale is covered through Guilford County Sheriff's Office patrol resources rather than a separate city police department page.", sourceName: "Guilford County Sheriff's Office services", sourceUrl: "https://www.guilfordcountync.gov/government/sheriffs-office/services", roads: ["U.S. 220", "N.C. 68", "N.C. 158", "Ellisboro Road", "Haw River Road"], jurisdictions: [jurisdiction("Guilford County Sheriff's Office", "County sheriff", "Primary county agency for many Stokesdale-area records questions."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle highway and state-route enforcement.")] }) }),
+    ],
+  },
+  {
+    slug: "forsyth-county-nc",
+    name: "Forsyth County",
+    state: "North Carolina",
+    stateCode: "NC",
+    practiceSlugs: ["dui"],
+    teaser: "Winston-Salem, Kernersville, Clemmons, Lewisville, and Rural Hall DWI guides tied to Forsyth County court and agency routing.",
+    urgentDeadline: {
+      headline: "Forsyth County DWI readers need to separate the court case, police records, and NCDMV license track.",
+      body: "A stop can start with Winston-Salem Police, Kernersville Police, Forsyth County deputies, or state patrol, while the criminal case generally points back to the Forsyth County Courthouse in Winston-Salem.",
+    },
+    regionHighlights: [
+      { title: "Separate Triad county footprint", body: "Forsyth adds a Winston-Salem court market that is distinct from Guilford County, Wake County, and the Charlotte-area clusters." },
+      { title: "City and sheriff mix", body: "Winston-Salem and Kernersville have municipal police context, while Clemmons, Lewisville, and Rural Hall often require county-agency awareness." },
+      { title: "Real road pattern", body: "I-40, U.S. 52, U.S. 421, NC 66, and NC 150 create different practical DWI questions than the Raleigh or Charlotte suburbs." },
+    ],
+    processNotes: [
+      { label: "Court", title: "Forsyth County court is the shared anchor", body: "Readers should verify the court date and courthouse location on the citation before relying on city-level records information." },
+      { label: "Agency", title: "Start with the officer or agency on the paperwork", body: "Police reports, crash reports, body-camera questions, and witness records can depend on whether a city department, sheriff's office, or state patrol handled the stop." },
+      { label: "County line", title: "Kernersville can require extra county checking", body: "Parts of Kernersville extend toward Guilford County, so readers should confirm the county printed on the citation or court notice." },
+    ],
+    court: forsythCountyCourt,
+    licenseOffice: office({
+      name: "NCDMV Driver License Office Locator",
+      type: "NCDMV Driver License Office",
+      address: "Use the NCDMV locator for the nearest current office.",
+      phone: "(919) 715-7000",
+      hours: "Confirm current hours with the NCDMV office locator.",
+      href: "https://www.ncdot.gov/dmv/offices-services/locate-dmv-office/Pages/dmv-offices.aspx",
+      note: "Use the NCDMV locator to verify services, appointments, and current hours before visiting.",
+    }),
+    sharedEnforcement: [
+      police("Forsyth County Sheriff's Office", "301 N. Church Street, Winston-Salem, NC 27101", "(336) 917-7001", "https://forsyth.cc/sheriff/", "County law-enforcement contact for sheriff-handled records, detention, courthouse, and countywide questions.", "County Sheriff"),
+    ],
+    cities: [
+      city({ slug: "winston-salem-nc", name: "Winston-Salem", agency: "Winston-Salem Police Department", police: police("Winston-Salem Police Department", "725 N. Cherry Street, Winston-Salem, NC 27101", "(336) 773-7700", "https://www.cityofws.org/319/Police-Department", "For Winston-Salem police reports, accident reports, and city enforcement questions."), dui_local_data: duiData({ summary: "Winston-Salem Police publish official headquarters, non-emergency contact, and records resources through the city police site.", sourceName: "Winston-Salem Police Department", sourceUrl: "https://www.cityofws.org/319/Police-Department", roads: ["I-40", "U.S. 52", "U.S. 421 / Salem Parkway", "Silas Creek Parkway", "Peters Creek Parkway", "University Parkway"], jurisdictions: [jurisdiction("Winston-Salem Police Department", "Municipal police", "Handles city traffic stops, police reports, and crash-record questions inside Winston-Salem."), jurisdiction("Forsyth County Sheriff's Office", "County sheriff", "May be involved in county matters, detention, warrants, or incidents outside city jurisdiction."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle interstate, highway, and state-route enforcement.")] }) }),
+      city({ slug: "kernersville-nc", name: "Kernersville", agency: "Kernersville Police Department", police: police("Kernersville Police Department", "134 E. Mountain Street, Kernersville, NC 27284", "(336) 996-3177", "https://toknc.com/Government/Departments/Police", "For Kernersville police reports, crash records, and town enforcement questions; confirm the county on the citation because parts of town extend toward Guilford County."), dui_local_data: duiData({ summary: "Kernersville has its own police department, but readers should confirm whether the case is charged in Forsyth County or another county if the stop happened near a boundary.", sourceName: "Town of Kernersville Police Department", sourceUrl: "https://toknc.com/Government/Departments/Police", roads: ["I-40", "U.S. 421 / Salem Parkway", "NC 66", "NC 150", "Main Street", "Mountain Street"], jurisdictions: [jurisdiction("Kernersville Police Department", "Municipal police", "Handles town traffic stops and local police records."), jurisdiction("Forsyth County Sheriff's Office", "County sheriff", "May be involved outside town limits or in county matters."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle interstate and highway enforcement.")], note: "Kernersville reaches toward Guilford County. Verify the county printed on the citation, especially for stops near the town edge." }) }),
+      city({ slug: "clemmons-nc", name: "Clemmons", agency: "Forsyth County Sheriff's Office", police: police("Forsyth County Sheriff's Office", "301 N. Church Street, Winston-Salem, NC 27101", "(336) 917-7001", "https://forsyth.cc/sheriff/", "Clemmons readers should confirm whether Forsyth County deputies, Winston-Salem Police near a boundary, or state patrol handled the stop or crash report.", "County Sheriff"), dui_local_data: duiData({ summary: "Clemmons is a Forsyth County village, so many records questions can require checking the agency named on the citation rather than assuming a separate municipal police path.", sourceName: "Forsyth County Sheriff's Office", sourceUrl: "https://forsyth.cc/sheriff/", roads: ["I-40", "U.S. 421", "Lewisville-Clemmons Road", "Clemmons Road", "Harper Road"], jurisdictions: [jurisdiction("Forsyth County Sheriff's Office", "County sheriff", "Primary county law-enforcement reference for many Clemmons-area records questions."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle interstate and state-route enforcement.")] }) }),
+      city({ slug: "lewisville-nc", name: "Lewisville", agency: "Forsyth County Sheriff's Office", police: police("Forsyth County Sheriff's Office", "301 N. Church Street, Winston-Salem, NC 27101", "(336) 917-7001", "https://forsyth.cc/sheriff/", "Lewisville readers should confirm whether Forsyth County deputies or state patrol handled the stop or crash report.", "County Sheriff"), dui_local_data: duiData({ summary: "Lewisville DWI records questions should start with the agency on the paperwork because the court path is county-level but the stop can involve county deputies or state patrol.", sourceName: "Forsyth County Sheriff's Office", sourceUrl: "https://forsyth.cc/sheriff/", roads: ["U.S. 421", "Lewisville-Clemmons Road", "Shallowford Road", "Williams Road", "Conrad Road"], jurisdictions: [jurisdiction("Forsyth County Sheriff's Office", "County sheriff", "Primary records reference for many Lewisville-area law-enforcement questions."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle highway and state-route enforcement.")] }) }),
+      city({ slug: "rural-hall-nc", name: "Rural Hall", agency: "Forsyth County Sheriff's Office", police: police("Forsyth County Sheriff's Office", "301 N. Church Street, Winston-Salem, NC 27101", "(336) 917-7001", "https://forsyth.cc/sheriff/", "Rural Hall readers should confirm whether Forsyth County deputies, Rural Hall-area officers, or state patrol handled the stop or report.", "County Sheriff"), dui_local_data: duiData({ summary: "Rural Hall sits along northern Forsyth County corridors where DWI records questions can involve county, town, or state-patrol contacts depending on the stop location.", sourceName: "Forsyth County Sheriff's Office", sourceUrl: "https://forsyth.cc/sheriff/", roads: ["U.S. 52", "NC 65", "Bethania-Rural Hall Road", "Broad Street", "Stanleyville Drive"], jurisdictions: [jurisdiction("Forsyth County Sheriff's Office", "County sheriff", "County contact for sheriff-handled records and northern Forsyth County questions."), jurisdiction("North Carolina State Highway Patrol", "State patrol", "May handle U.S. 52 and state-route enforcement.")] }) }),
     ],
   },
   {
