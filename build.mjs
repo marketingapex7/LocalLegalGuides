@@ -1297,14 +1297,17 @@ function relatedResourceLinks(region, isDui) {
 function duiInternalLinksSection(city, region, practice) {
   const countyHub = countyHubForCity(practice.slug, city.slug);
   const countyHubLink = countyHub
-    ? `\n        <a class="related-card compact-related-card" href="${countyHubHref(countyHub)}">${escapeHtml(countyHub.countyName)} ${escapeHtml(practiceSeoLabel(practice, region))} guide</a>`
+    ? `\n        <a class="related-card compact-related-card" href="${countyHubHref(countyHub)}"><span>County guide</span><strong>${escapeHtml(countyHub.countyName)} ${escapeHtml(practiceSeoLabel(practice, region))} guide</strong><p>Use the county hub to compare the shared court path, license issues, and nearby city guides in this package.</p></a>`
     : "";
   const nearbyLinks = region.cities
     .filter((nearby) => nearby.slug !== city.slug)
     .slice(0, 6)
     .map((nearby) => {
       const label = `${nearby.name} ${practiceSeoLabel(practice, region)} guide`;
-      return `<a class="related-card compact-related-card" href="${pathForPracticeCity(practice.slug, nearby.slug)}">${escapeHtml(label)}</a>`;
+      const focus = nearby.local_context_intro
+        ? nearby.local_context_intro
+        : `Compare ${nearby.name} police, court, records, and license context inside the same ${region.name} cluster.`;
+      return `<a class="related-card compact-related-card" href="${pathForPracticeCity(practice.slug, nearby.slug)}"><span>Nearby city</span><strong>${escapeHtml(label)}</strong><p>${escapeHtml(focus)}</p></a>`;
     })
     .join("");
 
@@ -1316,11 +1319,11 @@ function duiInternalLinksSection(city, region, practice) {
         <p>Use these internal links to compare nearby city pages, switch to the matching injury guide, or return to the main DUI/DWI hub.</p>
       </div>
       <div class="related-grid">
-        <a class="related-card compact-related-card" href="/dui/">DUI/DWI hub</a>${countyHubLink}
-        <a class="related-card compact-related-card" href="${clusterHref(region)}">${escapeHtml(region.name)} ${escapeHtml(practiceSeoLabel(practice, region))} cluster</a>
+        <a class="related-card compact-related-card" href="/dui/"><span>Main hub</span><strong>DUI/DWI hub</strong><p>Return to the statewide and city-level DUI/DWI guide index.</p></a>${countyHubLink}
+        <a class="related-card compact-related-card" href="${clusterHref(region)}"><span>Cluster page</span><strong>${escapeHtml(region.name)} ${escapeHtml(practiceSeoLabel(practice, region))} cluster</strong><p>Compare every city in this local court market from one regional page.</p></a>
         ${
           regionHasPractice(region, "personal-injury")
-            ? `<a class="related-card compact-related-card" href="${pathForPracticeCity("personal-injury", city.slug)}">${escapeHtml(city.name)} personal injury guide</a>`
+            ? `<a class="related-card compact-related-card" href="${pathForPracticeCity("personal-injury", city.slug)}"><span>Related practice</span><strong>${escapeHtml(city.name)} personal injury guide</strong><p>Switch to accident reports, injury claim documents, insurance, and local records for the same city.</p></a>`
             : ""
         }
         ${nearbyLinks}
@@ -2531,6 +2534,213 @@ function rankingOpportunitySection(city, region, isDui, basics) {
         {
           label: "St. Peters Police Department",
           href: "https://www.stpetersmo.net/254/Police-Department",
+        },
+      ],
+    },
+    "lees-summit-mo": {
+      eyebrow: "Lee's Summit DWI lawyer search context",
+      title: "Lee's Summit DWI lawyer questions, Jackson County court, and license deadlines.",
+      intro:
+        "Lee's Summit is getting search exposure for DWI lawyer terms, but the useful page is not a generic attorney list. A local DWI search should help readers separate Lee's Summit Police records, Jackson County court paperwork, Missouri Department of Revenue license deadlines, and the questions to ask before hiring counsel.",
+      cards: [
+        [
+          "Lawyer-search intent",
+          "A search for Lee's Summit DWI lawyers usually means the reader needs help sorting court dates, police records, chemical-test paperwork, license deadlines, and possible traffic or crash issues.",
+        ],
+        [
+          "Police records",
+          "Lee's Summit Police records, accident reports, citation details, video, towing paperwork, and chemical-test documents may all matter depending on how the stop began.",
+        ],
+        [
+          "County court path",
+          "The citation or court notice should control where the criminal case goes. Lee's Summit sits near county lines, so readers should verify the county printed on their paperwork.",
+        ],
+        [
+          "DOR license track",
+          "Missouri DOR deadlines can move separately from the criminal case. Any administrative alcohol notice, Form 2385, or refusal paperwork should be checked quickly.",
+        ],
+        [
+          "Road context",
+          "I-470, U.S. 50, Missouri Route 291, Chipman Road, and Douglas Street are useful local context when organizing stop location, reports, or agency questions.",
+        ],
+        [
+          "Questions for counsel",
+          "Ask whether the lawyer handles Lee's Summit DWI cases, Jackson County court settings, DOR hearing requests, refusal issues, chemical-test evidence, and local police records.",
+        ],
+      ],
+      sources: [
+        ...moAdminSources,
+        {
+          label: "Lee's Summit Police reports and records",
+          href: "https://cityofls.net/police-department/public-information/police-reports-records",
+        },
+      ],
+    },
+    "chesterfield-mo": {
+      eyebrow: "Chesterfield DWI lawyer search context",
+      title: "Chesterfield DWI lawyer questions, St. Louis County court, and DOR license issues.",
+      intro:
+        "Chesterfield is getting impressions for attorney and DWI lawyer terms. The page should help readers connect Chesterfield Police paperwork, St. Louis County court routing, Missouri DOR license consequences, and the questions to ask a DWI lawyer before a first appearance or missed license deadline.",
+      cards: [
+        [
+          "DWI vs DUI wording",
+          "Missouri official materials commonly use DWI, but people may still search for Chesterfield DUI attorney, DWI lawyer, drunk-driving lawyer, or traffic lawyer.",
+        ],
+        [
+          "Chesterfield Police records",
+          "Police reports, citation details, video, chemical-test records, towing documents, and crash reports may need to be requested from the agency that handled the stop.",
+        ],
+        [
+          "St. Louis County court",
+          "The court notice should control the location, date, and division. Do not assume the police department, court, and license office are the same next step.",
+        ],
+        [
+          "DOR hearing deadline",
+          "A Missouri DWI can trigger a separate Department of Revenue license issue, including deadline-driven administrative hearing questions.",
+        ],
+        [
+          "Local road context",
+          "I-64, Clarkson Road, Chesterfield Parkway, Olive Boulevard, and Baxter Road are useful local context for agency, crash, and stop-location questions.",
+        ],
+        [
+          "Attorney questions",
+          "Ask about St. Louis County DWI practice, Chesterfield Police records, DOR hearings, refusal issues, chemical testing, and limited driving options.",
+        ],
+      ],
+      sources: [
+        ...moAdminSources,
+        {
+          label: "Chesterfield Police Department",
+          href: "https://www.chesterfield.mo.us/police-department.html",
+        },
+      ],
+    },
+    "greensboro-nc": {
+      eyebrow: "Greensboro DWI lawyer search context",
+      title: "Greensboro DWI lawyer questions, Guilford County court, and NCDMV issues.",
+      intro:
+        "Greensboro is now getting broader DWI lawyer impressions, which means the page needs to answer attorney-intent searches without pretending to recommend a lawyer. Readers usually need to identify the arresting agency, confirm the Guilford County court location, preserve police records, and separate NCDMV license questions from the criminal case.",
+      cards: [
+        [
+          "Attorney-search intent",
+          "A Greensboro DWI lawyer search should lead to practical questions about local court experience, police records, chemical-test evidence, punishment levels, probation, and license consequences.",
+        ],
+        [
+          "Two courthouse anchors",
+          "Guilford County has Greensboro and High Point courthouse touchpoints, so the official court notice should control where to appear.",
+        ],
+        [
+          "Greensboro Police records",
+          "Greensboro Police records, crash reports, video references, citation paperwork, and testing documents may need to be organized before a consultation.",
+        ],
+        [
+          "NCDMV track",
+          "A North Carolina DWI can involve civil revocation, refusal consequences, limited-driving-privilege questions, and restoration steps outside ordinary criminal scheduling.",
+        ],
+        [
+          "Local roads",
+          "I-40, I-85, U.S. 29, Battleground Avenue, and Gate City Boulevard are useful local context when sorting the stop location and agency path.",
+        ],
+        [
+          "Questions for counsel",
+          "Ask whether the lawyer regularly handles Guilford County DWI cases, Greensboro Police records, chemical testing, license issues, and punishment-level analysis.",
+        ],
+      ],
+      sources: [
+        ...ncDwiSources,
+        {
+          label: "Greensboro Police Department",
+          href: "https://www.greensboro-nc.gov/departments/police?lv=true",
+        },
+        {
+          label: "Guilford County Courthouse",
+          href: "https://www.nccourts.gov/locations/guilford-county/guilford-county-courthouse",
+        },
+      ],
+    },
+    "wilmington-nc": {
+      eyebrow: "Wilmington DWI search context",
+      title: "Wilmington DWI lawyer questions, New Hanover County court, and license issues.",
+      intro:
+        "Wilmington DWI searches can involve city police, beach-town traffic, out-of-town drivers, New Hanover County court, and NCDMV license consequences. This guide should help readers organize the local record path and the first questions to ask before choosing a Wilmington DWI lawyer.",
+      cards: [
+        [
+          "Local agency first",
+          "A stop may involve Wilmington Police, a beach-town department, New Hanover County deputies, or state patrol, so the agency named on the paperwork matters.",
+        ],
+        [
+          "New Hanover County court",
+          "The court notice should control the courthouse, court date, courtroom, and case number. Police records and court appearance steps are separate tasks.",
+        ],
+        [
+          "NCDMV license issue",
+          "Civil revocation, refusal issues, limited-driving-privilege questions, and restoration steps can move on a license timeline that is not the same as the court date.",
+        ],
+        [
+          "Visitor and coastal context",
+          "Out-of-town drivers may need to organize local court, towing, records, and license questions before they can return to the Wilmington area.",
+        ],
+        [
+          "Road context",
+          "Market Street, College Road, Oleander Drive, Carolina Beach Road, and I-140 are useful local context for reports and agency questions.",
+        ],
+        [
+          "Questions for counsel",
+          "Ask whether the lawyer handles New Hanover County DWI cases, Wilmington Police records, chemical-test evidence, visitor-driver issues, and NCDMV consequences.",
+        ],
+      ],
+      sources: [
+        ...ncDwiSources,
+        {
+          label: "Wilmington Police Department",
+          href: "https://www.wilmingtonnc.gov/Public-Safety/Police-Department",
+        },
+        {
+          label: "New Hanover County Courthouse",
+          href: "https://www.nccourts.gov/locations/new-hanover-county/new-hanover-county-courthouse",
+        },
+      ],
+    },
+    "knightdale-nc": {
+      eyebrow: "Knightdale DWI search context",
+      title: "Knightdale DWI records, Wake County court, and Spanish-language search questions.",
+      intro:
+        "Knightdale is getting early search visibility for DWI and DUI legal-help terms, including Spanish-language searches. This guide stays in English, but it can still help readers identify Knightdale Police records, Wake County court, NCDMV license issues, and the questions to ask any lawyer or intake staff.",
+      cards: [
+        [
+          "Knightdale Police records",
+          "Police reports, citation details, video references, crash information, towing paperwork, and chemical-test documents may be important depending on the stop.",
+        ],
+        [
+          "Wake County court",
+          "The official Wake County court notice should control the court date, location, case number, and appearance requirements.",
+        ],
+        [
+          "License consequences",
+          "NCDMV consequences can move separately from the court case, including civil revocation and limited-driving-privilege questions.",
+        ],
+        [
+          "Spanish-language searches",
+          "Readers searching in Spanish can ask whether a lawyer offers Spanish-language consultation, bilingual intake, or interpreter support before booking.",
+        ],
+        [
+          "Road context",
+          "I-540, Knightdale Boulevard, U.S. 64 Business, Smithfield Road, and Hodge Road are useful local context for records and stop-location questions.",
+        ],
+        [
+          "Attorney questions",
+          "Ask about Wake County DWI practice, Knightdale Police records, punishment levels, chemical-test evidence, license issues, and communication language preferences.",
+        ],
+      ],
+      sources: [
+        ...ncDwiSources,
+        {
+          label: "Knightdale Police Department",
+          href: "https://www.knightdalenc.gov/police",
+        },
+        {
+          label: "North Carolina Judicial Branch - Wake County",
+          href: "https://www.nccourts.gov/locations/wake-county",
         },
       ],
     },
@@ -4346,6 +4556,12 @@ function cityShell(city, region, practice) {
         "cary-nc",
         "ofallon-mo",
         "belleville-il",
+        "lees-summit-mo",
+        "greensboro-nc",
+        "chesterfield-mo",
+        "wilmington-nc",
+        "st-peters-mo",
+        "knightdale-nc",
       ].includes(city.slug)) ||
     (!isDui && ["apex-nc", "cary-nc", "holly-springs-nc", "fuquay-varina-nc", "edwardsville-il"].includes(city.slug));
   const caseName = isDui ? basics.duiName : "car accident and injury";
