@@ -2455,6 +2455,29 @@ export const siteData = {
       heroTitle: "DWI in Wake County: one county court path, eight city guides.",
       heroLede:
         "A DWI stop in Apex, Cary, Holly Springs, Fuquay-Varina, Knightdale, North Raleigh, Rolesville, or Wake Forest starts with a local agency. Cases charged in Wake County then move through the Wake County Justice Center in Raleigh. Start with the shared county path below, then open your city guide for local records and contacts.",
+      countyAnswer: {
+        title: "What happens after a DUI or DWI charge in Wake County?",
+        body: "North Carolina law generally uses impaired driving or DWI terminology, although people also search for DUI in Wake County. For a charge filed in Wake County, criminal matters are handled at the Wake County Justice Center. The immediate practical steps are to verify the court date, identify the arresting agency, preserve testing or refusal paperwork, and track court and driver-license consequences as separate processes.",
+        note: "The location alone does not determine the outcome. The charge, evidence, prior record, aggravating or mitigating factors, license history, and current court orders can all matter.",
+      },
+      paperworkChecklist: [
+        {
+          title: "Citation and release paperwork",
+          body: "Confirm the county, citation or case number, court date, and appearance instructions. The North Carolina Judicial Branch says its Wake County page and eCourts Portal can be used to search court dates by name, citation number, county, and other details.",
+        },
+        {
+          title: "Arresting-agency records",
+          body: "Keep the officer and agency information from the citation. Apex, Cary, Holly Springs, Fuquay-Varina, Knightdale, Raleigh, Rolesville, Wake Forest, Wake County, and State Highway Patrol records follow different request paths.",
+        },
+        {
+          title: "Testing or refusal documents",
+          body: "Preserve every breath, blood, refusal, notice, and witness document you received. Those records can affect both the criminal evidence and a separate license process.",
+        },
+        {
+          title: "Every driver-license notice",
+          body: "A pretrial civil revocation under G.S. 20-16.5 and a separate NCDMV refusal revocation under G.S. 20-16.2 are different tracks. Keep each notice and check the deadline that applies to that document.",
+        },
+      ],
       regionSlugs: ["wake-southwest-nc", "raleigh-north-nc"],
       processSteps: [
         {
@@ -2541,6 +2564,14 @@ export const siteData = {
           a: "For cases charged in Wake County, the Wake County Justice Center at 300 S. Salisbury Street in Raleigh is the court reference used across these city guides. Parts of Cary and Wake Forest cross county lines, so confirm the county shown on your citation or release paperwork.",
         },
         {
+          q: "How can I look up a Wake County DWI court date?",
+          a: "Use the official North Carolina Judicial Branch Wake County page or eCourts Portal to search by name, citation number, county, or other available details. Compare the result with the citation or release paperwork and contact the clerk if the information conflicts or is unclear.",
+        },
+        {
+          q: "Is a Wake County DWI the same thing people call a DUI?",
+          a: "DUI is common search language, but North Carolina statutes and court materials generally use impaired driving or DWI terminology. The exact offense and allegations should come from the citation, charging document, and court record.",
+        },
+        {
           q: "Does a DWI from a town police stop stay in that town?",
           a: "No single town court handles these cases. Local police vary by town while court scheduling and broader case structure run through the same county system.",
         },
@@ -2569,6 +2600,14 @@ export const siteData = {
         {
           label: "North Carolina limited driving privilege statute (G.S. 20-179.3)",
           href: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-179.3.html",
+        },
+        {
+          label: "North Carolina Judicial Branch - Wake County court dates and services",
+          href: "https://www.nccourts.gov/locations/wake-county",
+        },
+        {
+          label: "North Carolina Judicial Branch - eCourts Portal and online services",
+          href: "https://www.nccourts.gov/ecourts",
         },
       ],
       resourceLinks: [

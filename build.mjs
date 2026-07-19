@@ -6678,6 +6678,36 @@ function renderCountyHub(hub) {
     )
     .join("");
 
+  const paperworkCards = (hub.paperworkChecklist ?? [])
+    .map((item) => `<article class="info-card"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`)
+    .join("");
+
+  const countyAnswerSection = hub.countyAnswer
+    ? `
+
+  <section class="section section-alt" id="wake-county-dwi-answer">
+    <div class="container split-grid">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">Direct answer</p>
+          <h2>${escapeHtml(hub.countyAnswer.title)}</h2>
+        </div>
+        <div class="prose-block">
+          <p>${escapeHtml(hub.countyAnswer.body)}</p>
+          <p>${escapeHtml(hub.countyAnswer.note)}</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">Documents to preserve</p>
+          <h2>What should you check on Wake County DWI paperwork?</h2>
+        </div>
+        <div class="card-grid">${paperworkCards}</div>
+      </div>
+    </div>
+  </section>`
+    : "";
+
   const licenseCards = (hub.licensePoints ?? [])
     .map((point) => `<article class="info-card"><h3>${escapeHtml(point.title)}</h3><p>${escapeHtml(point.body)}</p></article>`)
     .join("");
@@ -6751,7 +6781,7 @@ function renderCountyHub(hub) {
         ${court?.href ? `<div class="hero-actions"><a class="button button-secondary" href="${court.href}" target="_blank" rel="noopener noreferrer">Official court page</a></div>` : ""}
       </aside>
     </div>
-  </section>
+  </section>${countyAnswerSection}
 
   <section class="section" id="county-path">
     <div class="container">
