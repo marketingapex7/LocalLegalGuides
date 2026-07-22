@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Refresh seven high-priority local legal pages and four canonical mass-tort hubs using the July 22 DataForSEO findings without adding overlapping URLs.
+**Goal:** Refresh three existing high-priority local legal pages and four canonical mass-tort hubs using the July 22 DataForSEO findings without adding overlapping URLs.
 
 **Architecture:** LocalLegalGuides will extend its existing city-specific enhancement maps and generated-page validation. Lawsuit Status Guide will update the four existing lawsuit Markdown records and add focused content assertions alongside its current validators. Each repository remains independently buildable and committable.
 
@@ -81,11 +81,7 @@ The script will read these generated routes:
 
 ```javascript
 const checks = [
-  ["personal-injury/concord-nc/index.html", ["Concord car accident", "Cabarrus County Courthouse"]],
-  ["personal-injury/wilmington-nc/index.html", ["Wilmington car accident", "New Hanover County Courthouse"]],
-  ["personal-injury/greensboro-nc/index.html", ["Greensboro car accident", "Guilford County Courthouse"]],
   ["personal-injury/columbia-mo/index.html", ["Columbia car accident", "commercial truck"]],
-  ["personal-injury/durham-nc/index.html", ["Durham car accident", "Durham County Courthouse"]],
   ["dui/wilmington-nc/index.html", ["Wilmington DWI lawyer", "New Hanover County"]],
   ["dui/columbia-mo/index.html", ["Columbia DWI lawyer", "Department of Revenue"]],
 ];
@@ -109,7 +105,7 @@ Run:
 npm run validate:dataforseo
 ```
 
-Expected: FAIL because the seven new unique answer blocks do not yet exist.
+Expected: FAIL because the three new unique answer blocks do not yet exist.
 
 ### Task 3: Implement the LocalLegalGuides refresh
 
@@ -120,11 +116,11 @@ Expected: FAIL because the seven new unique answer blocks do not yet exist.
 
 **Interfaces:**
 - Consumes: city, region, court, police, road, and state-rule data from `site-data.mjs`.
-- Produces: unique HTML sections and FAQs for five personal-injury pages and two DUI/DWI pages.
+- Produces: unique HTML sections and FAQs for one personal-injury page and two DUI/DWI pages.
 
 - [ ] **Step 1: Extend `personalInjuryOpportunitySection()`**
 
-Add configs for `concord-nc`, `wilmington-nc`, `greensboro-nc`, `columbia-mo`, and `durham-nc`. Each config will have a unique title, opening answer, report path, local road context, and primary-source links already stored in city or court data.
+Add a config for `columbia-mo` with a unique title, opening answer, report path, local road context, and primary-source links already stored in city or court data.
 
 The Columbia block may state that crashes involving a commercial truck can add carrier, driver-log, maintenance, and insurance records, but must say this is evidence context rather than a separate qualification rule.
 
@@ -140,7 +136,7 @@ Keep the body derived from `court.name` and `city.name`.
 
 - [ ] **Step 3: Extend `targetedPersonalInjuryFaqs()`**
 
-Add three or four city-specific FAQs for each target city covering the correct report source, documents to keep, insurer contact, local civil-court context, and any genuinely distinct issue such as commercial-vehicle records in Columbia.
+Add three or four Columbia-specific FAQs covering the correct report source, documents to keep, insurer contact, Boone County civil-court context, and commercial-vehicle records.
 
 - [ ] **Step 4: Add targeted DUI/DWI answer blocks**
 
@@ -325,4 +321,3 @@ Expected: clean working trees and one focused implementation commit in each repo
 - [ ] **Step 3: Push only after verification**
 
 Push LocalLegalGuides `main` and the Lawsuit Status Guide feature branch to their configured remotes. Confirm the remote commit IDs match local HEAD before reporting publication readiness.
-

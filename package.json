@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "serve": "node server.mjs"
+    "serve": "node server.mjs",
+    "validate:dataforseo": "node scripts/validate-dataforseo-refresh.mjs"
   }
 }

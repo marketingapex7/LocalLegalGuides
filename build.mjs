@@ -2278,6 +2278,45 @@ function rankingOpportunitySection(city, region, isDui, basics) {
   ];
 
   const sections = {
+    "columbia-mo": {
+      eyebrow: "Columbia DWI search context",
+      title: "Columbia DWI lawyer questions, court records, and Missouri license timing.",
+      intro:
+        "A Columbia DWI search usually combines three separate needs: Columbia Police records, the Boone County criminal court path, and Missouri Department of Revenue license paperwork. A useful lawyer conversation should cover all three without assuming that the court date controls the administrative license deadline.",
+      cards: [
+        [
+          "Columbia Police records",
+          "If Columbia Police handled the stop or crash, the department may be the starting point for the report, citation details, video references, crash records, or other local records questions.",
+        ],
+        [
+          "Boone County court",
+          "The citation or official court notice should control the court date, location, and appearance requirements for a case filed in Boone County.",
+        ],
+        [
+          "Missouri DOR track",
+          "Missouri license action can move separately from the criminal case. The correct deadline and review route depend on the notice and whether the matter involves an over-limit test or an alleged refusal.",
+        ],
+        [
+          "Records to organize",
+          "Save the citation, release paperwork, chemical-test or refusal forms, crash information, towing documents, video references, and every Department of Revenue notice.",
+        ],
+        [
+          "Questions for counsel",
+          "Ask whether the lawyer handles Boone County DWI cases, Columbia Police evidence, Missouri DOR proceedings, testing or refusal issues, and related traffic charges.",
+        ],
+      ],
+      sources: [
+        ...moAdminSources,
+        {
+          label: "Columbia Police Department",
+          href: "https://www.como.gov/police/",
+        },
+        {
+          label: "Missouri 13th Judicial Circuit contact information",
+          href: "https://www.courts.mo.gov/hosted/circuit13/other/contact.htm",
+        },
+      ],
+    },
     "nixa-mo": {
       eyebrow: "Administrative hearing focus",
       title: "Nixa DWI administrative hearing and lawyer questions.",
@@ -2665,9 +2704,9 @@ function rankingOpportunitySection(city, region, isDui, basics) {
     },
     "wilmington-nc": {
       eyebrow: "Wilmington DWI search context",
-      title: "Wilmington DWI lawyer questions, New Hanover County court, and license issues.",
+      title: "Wilmington DWI records and New Hanover County court questions.",
       intro:
-        "Wilmington DWI searches can involve city police, beach-town traffic, out-of-town drivers, New Hanover County court, and NCDMV license consequences. This guide should help readers organize the local record path and the first questions to ask before choosing a Wilmington DWI lawyer.",
+        "People searching for a Wilmington DWI lawyer often need to separate Wilmington Police records, New Hanover County court paperwork, and North Carolina license consequences. Those paths can overlap factually, but they do not share one deadline or one records office.",
       cards: [
         [
           "Local agency first",
@@ -2678,8 +2717,8 @@ function rankingOpportunitySection(city, region, isDui, basics) {
           "The court notice should control the courthouse, court date, courtroom, and case number. Police records and court appearance steps are separate tasks.",
         ],
         [
-          "NCDMV license issue",
-          "Civil revocation, refusal issues, limited-driving-privilege questions, and restoration steps can move on a license timeline that is not the same as the court date.",
+          "Two license questions",
+          "North Carolina can involve a court-ordered civil revocation and a separate Division refusal revocation. The paperwork should be reviewed to identify which track and deadline applies.",
         ],
         [
           "Visitor and coastal context",
@@ -2703,6 +2742,14 @@ function rankingOpportunitySection(city, region, isDui, basics) {
         {
           label: "New Hanover County Courthouse",
           href: "https://www.nccourts.gov/locations/new-hanover-county/new-hanover-county-courthouse",
+        },
+        {
+          label: "NCGS 20-16.5 immediate civil revocation",
+          href: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-16.5.html",
+        },
+        {
+          label: "NCGS 20-16.2 refusal revocation",
+          href: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-16.2.html",
         },
       ],
     },
@@ -3403,6 +3450,22 @@ function personalInjuryOpportunitySection(city, region, isDui) {
     ? `${listPhrase(roads.slice(0, 6))} are useful local context for crash-report, repair, and insurance questions.`
     : `${city.name} claims should be organized around the exact crash location, responding agency, photos, medical records, and insurance paperwork rather than a generic county search.`;
   const configs = {
+    "columbia-mo": {
+      eyebrow: "Columbia car accident search context",
+      title: "Columbia car accident records, commercial vehicles, and Boone County claims.",
+      intro:
+        "A Columbia car accident claim usually starts with the responding agency, medical documentation, insurance records, and the exact crash location. A crash involving a commercial truck can add carrier, driver, maintenance, and federal motor-carrier records without changing the need to prove fault, causation, and damages.",
+      reportTitle: "Columbia crash and incident records",
+      reportBody:
+        "If Columbia Police handled the scene, the department may be the starting point for local report questions. Boone County deputies or Missouri State Highway Patrol may hold records when the crash happened outside city limits or on a state-maintained route.",
+      roadBody:
+        "I-70, U.S. 63, Stadium Boulevard, Providence Road, Broadway, and the Business Loop are useful local context for identifying the responding agency, witnesses, commercial activity, and available records.",
+      sources: [
+        { label: "Columbia Police Department", href: "https://www.como.gov/police/" },
+        { label: "Missouri 13th Judicial Circuit contact information", href: "https://www.courts.mo.gov/hosted/circuit13/other/contact.htm" },
+        { label: "FMCSA Safety and Fitness Electronic Records", href: "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx" },
+      ],
+    },
     "edwardsville-il": {
       eyebrow: "Edwardsville car accident search context",
       title: "Edwardsville car accident and injury questions before talking to insurance.",
@@ -3496,7 +3559,7 @@ function personalInjuryOpportunitySection(city, region, isDui) {
         <article class="info-card"><h3>Insurance pressure</h3><p>Insurance adjusters may ask for recorded statements, broad medical authorizations, or quick settlement decisions before the full injury picture is clear.</p></article>
         <article class="info-card"><h3>Local crash context</h3><p>${escapeHtml(config.roadBody)}</p></article>
         <article class="info-card"><h3>Medical documentation</h3><p>Emergency room records, urgent-care notes, follow-up treatment, therapy records, prescriptions, mileage, and work restrictions can all matter if the injury claim is disputed.</p></article>
-        <article class="info-card"><h3>Wake County court context</h3><p>${escapeHtml(`${court.name} is the civil court reference used for ${city.name} injury pages, but many claims resolve through insurance before a lawsuit is filed.`)}</p></article>
+        <article class="info-card"><h3>Local court context</h3><p>${escapeHtml(`${court.name} is the civil court reference used for ${city.name} injury pages, but many claims resolve through insurance before a lawsuit is filed.`)}</p></article>
         <article class="info-card"><h3>Government-property warning</h3><p>${escapeHtml(`Claims involving a public vehicle, public sidewalk, school, county property, courthouse area, or public employee in ${city.name} may involve different notice rules or shorter practical deadlines.`)}</p></article>
       </div>
       <div class="source-chip-row">
@@ -3509,6 +3572,40 @@ function personalInjuryOpportunitySection(city, region, isDui) {
 function targetedDuiFaqs(city, region, basics) {
   const sharedMissouriAdminAnswer =
     "Missouri DWI cases can create a criminal court track and a separate Department of Revenue license track. Any Form 2385 or DOR notice should be checked quickly against official hearing-request instructions.";
+
+  if (city.slug === "columbia-mo") {
+    return [
+      {
+        q: "What should I ask a Columbia DWI lawyer?",
+        a: "Ask about Boone County DWI practice, Columbia Police records, chemical-test or refusal issues, Missouri Department of Revenue proceedings, related traffic charges, and which deadline applies to each notice.",
+      },
+      {
+        q: "Can a Columbia DWI create a separate Missouri license case?",
+        a: "Yes. The criminal case and Department of Revenue license action can move separately. The correct hearing or review procedure depends on the notice and whether the paperwork concerns an over-limit test or an alleged refusal.",
+      },
+      {
+        q: "What records matter after a Columbia DWI stop?",
+        a: "Useful records may include the citation, release paperwork, Columbia Police report, video references, chemical-test or refusal paperwork, crash and towing records, and every Department of Revenue notice.",
+      },
+    ];
+  }
+
+  if (city.slug === "wilmington-nc") {
+    return [
+      {
+        q: "What should I ask a Wilmington DWI lawyer?",
+        a: "Ask about New Hanover County DWI practice, Wilmington Police records, chemical testing or refusal, punishment levels, court-ordered civil revocation, Division refusal revocation, and limited-driving-privilege issues.",
+      },
+      {
+        q: "Where do Wilmington DWI records usually start?",
+        a: "If Wilmington Police handled the stop or crash, the department may be the starting point for incident or accident reports and local records. Court paperwork and NCDMV notices should be tracked separately.",
+      },
+      {
+        q: "Can a Wilmington DWI involve more than one license track?",
+        a: "Yes. North Carolina law can involve a court-ordered civil revocation and a separate Division revocation for an alleged refusal. The notice and facts determine which procedure and deadline applies.",
+      },
+    ];
+  }
 
   if (city.slug === "apex-nc") {
     return [
@@ -3962,6 +4059,24 @@ function targetedDuiFaqs(city, region, basics) {
 function targetedPersonalInjuryFaqs(city, region) {
   const court = courtForCity(city, region, personalInjuryPractice());
   const questionsBySlug = {
+    "columbia-mo": [
+      {
+        q: "Where do Columbia car accident reports usually start?",
+        a: "If Columbia Police handled the scene, the department may be the starting point for local report questions. Boone County deputies or Missouri State Highway Patrol may have the report when the crash occurred outside city limits or on a state-maintained route.",
+      },
+      {
+        q: "What should I save after a Columbia car accident?",
+        a: "Save the report number, scene photos, witness details, medical records, bills, repair estimates, claim numbers, insurer messages, wage-loss records, and any commercial-vehicle identifying information.",
+      },
+      {
+        q: "What additional records can matter after a Columbia commercial truck crash?",
+        a: "Depending on the facts, useful records may include the carrier identity, driver and vehicle information, maintenance records, dispatch or route records, electronic data, and applicable insurance policies. Their availability and legal significance require case-specific review.",
+      },
+      {
+        q: "Do Columbia injury claims always go to Boone County court?",
+        a: `No. Many claims resolve through insurance. ${court.name} is the local civil-court reference for this guide if a lawsuit becomes necessary, but venue depends on the parties and facts.`,
+      },
+    ],
     "edwardsville-il": [
       {
         q: "Should I talk to insurance after an Edwardsville accident?",

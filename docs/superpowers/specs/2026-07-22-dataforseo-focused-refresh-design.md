@@ -10,11 +10,11 @@ Implement the highest-confidence opportunities from the July 22, 2026 DataForSEO
 
 Refresh existing pages only:
 
-- Personal injury: Concord, NC; Wilmington, NC; Greensboro, NC; Columbia, MO; and Durham, NC.
+- Personal injury: Columbia, MO.
 - DUI/DWI: Wilmington, NC and Columbia, MO.
 - Cluster navigation: strengthen useful links between each refreshed city page, its regional package page, nearby city guides, and the relevant practice hub.
 
-The personal-injury pages will remain broad car-accident and injury guides. This work will not create a sitewide truck-accident, motorcycle-accident, or wrongful-death page family. The Columbia truck-accident signal may be acknowledged naturally inside the existing Columbia injury page, but it will not receive a separate URL in this release.
+The personal-injury page will remain a broad car-accident and injury guide. Concord, NC; Wilmington, NC; Greensboro, NC; and Durham, NC are in DUI-only clusters, so this release will not enable PI across those clusters or create one-off city exceptions. This work will not create a sitewide truck-accident, motorcycle-accident, or wrongful-death page family. The Columbia truck-accident signal may be acknowledged naturally inside the existing Columbia injury page, but it will not receive a separate URL in this release.
 
 ### Lawsuit Status Guide
 
@@ -31,7 +31,7 @@ No new settlement, qualification, evidence, or deadline URLs will be created. Ea
 
 ### Local Pages
 
-LocalLegalGuides will use the existing city-specific enhancement maps and shared page generator. Each priority city receives a short, distinct section or FAQ set based on its own roads, agencies, courthouse context, state rules, and likely document trail. Shared legal rules remain in the existing state-level data so that city copy does not restate or contradict them.
+LocalLegalGuides will use the existing city-specific enhancement maps and shared page generator. Each priority city/practice page receives a short, distinct section or FAQ set based on its own roads, agencies, courthouse context, state rules, and likely document trail. Shared legal rules remain in the existing state-level data so that city copy does not restate or contradict them.
 
 Each refresh must:
 
@@ -69,7 +69,7 @@ For AI retrieval, answer blocks should be self-contained enough to quote accurat
 
 ### Local Legal Guides
 
-- Add a focused content assertion script or extend an existing check so all seven target city/practice combinations contain their required unique signals and links.
+- Add a focused content assertion script or extend an existing check so all three target city/practice combinations contain their required unique signals and links.
 - Run the assertion before implementation to confirm it fails for missing enhancements.
 - Run `npm run build` and confirm all generated routes, sitemap files, and internal links build successfully.
 - Compare the generated-route manifest so changes are limited to intended pages and shared hubs affected by navigation.
@@ -87,7 +87,7 @@ The two repositories will be committed independently. LocalLegalGuides will be i
 
 ## Success Criteria
 
-- Seven local city/practice pages gain distinct, useful content tied to measured demand.
+- Three existing local city/practice pages gain distinct, useful content tied to measured demand.
 - Four lawsuit hubs answer the selected update, settlement, qualification, evidence, or proof questions on their canonical URLs.
 - No new thin or overlapping URLs are introduced.
 - New factual claims are traceable to primary sources and include appropriate date and uncertainty language.
