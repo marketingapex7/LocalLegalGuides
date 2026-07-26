@@ -2689,7 +2689,7 @@ export const siteData = {
       },
       lawyerQuestions: [
         { q: "How often do you handle DWI cases in the St. Charles County Circuit Court?", why: "County-specific 11th Circuit calendar and courtroom familiarity differs from general criminal experience." },
-        { q: "What should happen with my license in the first 15 days?", why: "The DOR administrative hearing request is an early, deadline-driven step." },
+      { q: "Does my notice use the over-limit hearing route or the refusal petition route?", why: "The 15-day DOR hearing request applies to the over-limit administrative action, while an alleged refusal follows a circuit-court petition route." },
         { q: "Which agency's records will matter in my case?", why: "City police, the county sheriff, and the highway patrol keep separate records." },
         { q: "What outcomes have you seen in cases like mine?", why: "Ask for realistic ranges based on the facts, not promises." },
         { q: "How are fees structured?", why: "Flat, staged, and what-is-included terms vary between firms." },

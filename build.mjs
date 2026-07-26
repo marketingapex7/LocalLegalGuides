@@ -711,7 +711,7 @@ function cityPageDescription(city, region, practice) {
       "manchester-mo":
         "Manchester DWI guide for people searching DUI attorney near me, with Missouri DWI terminology, St. Louis County court context, DOR license issues, and local road context.",
       "wentzville-mo":
-        "Wentzville DWI guide covering traffic citations, Missouri DOR 15-day hearing questions, St. Charles County court context, local roads, and questions to ask a DWI lawyer.",
+      "Wentzville DWI guide covering traffic citations, Missouri over-limit hearing and refusal-review questions, St. Charles County court context, and local roads.",
       "ofallon-mo":
         "O'Fallon DWI guide covering St. Charles County court context, O'Fallon Police records, Missouri DOR license deadlines, local roads, and questions to ask a DWI lawyer.",
       "edwardsville-il":
@@ -991,121 +991,29 @@ function cityDifferentiatorSection({ city, region, court, licenseOffice, isDui }
 
 // Pull the municipality out of a "street, town, ST zip" address so a page can say
 // where an office actually is rather than just naming it.
-function addressTown(address) {
-  if (!address) {
-    return null;
-  }
-  const parts = address.split(",").map((part) => part.trim()).filter(Boolean);
-  return parts.length >= 3 ? parts[parts.length - 2] : null;
-}
-
-function sameTown(town, city) {
-  if (!town) {
-    return false;
-  }
-  const normalize = (value) => value.toLowerCase().replace(/[^a-z]/g, "");
-  return normalize(town) === normalize(city.name);
-}
-
-// Every sentence in this section is derived from real values on the city record: the
-// actual office addresses, phone numbers, hours, agency names, and cluster membership.
-// It is city-specific by construction rather than by swapping a name into a template.
 function cityGroundTruthSection({ city, region, court, licenseOffice, isDui, basics }) {
   const caseLabel = isDui ? basics.duiName : "crash";
-  const county = countyLabelForCity(city, region, isDui ? duiPractice() : personalInjuryPractice());
-  const courtTown = addressTown(court?.address);
-  const policeTown = addressTown(city.police?.address);
-  const licenseTown = addressTown(licenseOffice?.address);
-  const courtElsewhere = courtTown && !sameTown(courtTown, city);
-  const licenseElsewhere = licenseTown && !sameTown(licenseTown, city);
   const roads = cityRoadContext(city, isDui);
   const neighbors = region.cities.filter((entry) => entry.slug !== city.slug).map((entry) => entry.name);
   const sheriff = (region.sharedEnforcement ?? []).find((office) => /sheriff/i.test(office.type ?? office.name ?? ""));
   const statePatrol = (region.sharedEnforcement ?? []).find((office) => /patrol|state police|highway/i.test(office.type ?? office.name ?? ""));
 
-  const localData = isDui ? duiLocalDataFor(city) : null;
-
-  // Concrete values first. Prose that carries no city-specific fact is filler, and
-  // filler is what makes same-county pages read as duplicates of each other.
   const facts = [
     ["Local agency", `${city.police.name}${city.police.address ? `, ${city.police.address}` : ""}`],
     city.police?.phone ? ["Agency phone", city.police.phone] : null,
-    ["Court", `${court.name}${court.address ? `, ${court.address}` : ""}`],
+    ["Court reference", `${court.name}${court.address ? `, ${court.address}` : ""}`],
     court?.phone ? ["Court phone", court.phone] : null,
     court?.hours ? ["Court hours", court.hours] : null,
-    county ? ["County of record", county] : null,
     court?.courtSystem ? ["Court system", court.courtSystem] : null,
     isDui && licenseOffice
-      ? ["License office", `${licenseOffice.name}${licenseOffice.address ? `, ${licenseOffice.address}` : ""}`]
+      ? ["License agency reference", `${licenseOffice.name}${licenseOffice.address ? `, ${licenseOffice.address}` : ""}`]
       : null,
-    isDui && licenseOffice?.phone ? ["License office phone", licenseOffice.phone] : null,
+    isDui && licenseOffice?.phone ? ["License agency phone", licenseOffice.phone] : null,
     roads.length ? ["Local corridors", listPhrase(roads.slice(0, 6))] : null,
     sheriff ? ["County agency", sheriff.name] : null,
     statePatrol ? ["State agency", statePatrol.name] : null,
     neighbors.length ? ["Nearby guides", listPhrase(neighbors.slice(0, 5))] : null,
   ].filter(Boolean);
-
-  const geography = [
-    courtElsewhere
-      ? `The ${city.name} paperwork starts at ${city.police.address}, but the court date is at ${court.address} in ${courtTown}. Those are two different towns, and the arrest location does not decide where you appear.`
-      : `${court.name} sits at ${court.address}, in ${city.name} itself, and ${city.police.name} is at ${city.police.address}.`,
-    isDui && licenseOffice?.address
-      ? licenseElsewhere
-        ? `Driver services run through ${licenseOffice.name} at ${licenseOffice.address} in ${licenseTown}, a third address in a third town. Nothing done at that counter is reported to the court, and nothing done in court updates the record held there.`
-        : `Driver services run through ${licenseOffice.name} at ${licenseOffice.address}, separate from the court file.`
-      : "",
-    isDui
-      ? `Closing the court file does not close the license file. People in ${city.name} routinely resolve one and assume the other followed, then find out at a traffic stop that it did not.`
-      : `The responding agency, the insurer, and the civil court are three separate records paths, and a claim number from one does not pull records from another.`,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const recordsPath = [
-    `${city.police.name} holds the ${isDui ? "arrest and incident" : "crash and incident"} report when it worked the scene${city.police.phone ? `, and ${city.police.phone} is the number listed for it` : ""}.`,
-    city.police?.note ? city.police.note : "",
-    sheriff ? `Outside the ${city.name} limits, ${sheriff.name} may hold the report instead.` : "",
-    statePatrol ? `On a state route or highway, ${statePatrol.name} may hold it.` : "",
-    roads.length
-      ? `That matters in ${city.name} because ${listPhrase(roads.slice(0, 5))} move traffic in and out of municipal jurisdiction within a short distance, so two stops a mile apart can produce reports held by two different agencies.`
-      : `Jurisdiction can change within a few blocks, so two stops close together can produce reports held by different agencies.`,
-    `The agency named on the citation or release paperwork is the one to ask first, and asking the wrong one usually costs a week before anyone says so.`,
-    ...(localData?.jurisdiction_notes ?? [])
-      .slice(0, 3)
-      .map((entry) => (entry?.agency && entry?.notes ? `${entry.agency} - ${entry.role ? `${entry.role}: ` : ""}${entry.notes}` : ""))
-      .filter(Boolean),
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const routing = [
-    county
-      ? `${city.name} cases route to ${county}${court.courtSystem ? `, within the ${court.courtSystem}` : ""}.`
-      : `${city.name} cases route to ${court.name}.`,
-    neighbors.length
-      ? `The ${region.name} cluster also covers ${listPhrase(neighbors.slice(0, 5))}. Those towns share this court and this license office, so crossing a town line usually does not change the venue, but it does change which department wrote the report.`
-      : "",
-    `Where a town crosses a county line, the case follows the county where the offense occurred, not the county of residence. Check the county printed on your own paperwork rather than assuming it matches the town name.`,
-    localData?.enforcement_snapshot?.summary ? localData.enforcement_snapshot.summary : "",
-    localData?.crash_context?.summary ? localData.crash_context.summary : "",
-    localData?.arrest_data?.summary ? localData.arrest_data.summary : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const beforeTravel = [
-    court?.hours
-      ? `${court.name} lists hours of ${court.hours}. Clerk windows and courtroom calendars do not always run the full posted day, so the posted hours are a ceiling rather than a guarantee.`
-      : `Court hours and clerk-window hours are not always the same, so confirm both before travelling.`,
-    court?.phone ? `${court.phone} is the number listed for the court.` : "",
-    isDui && licenseOffice?.note ? licenseOffice.note : "",
-    isDui
-      ? `Confirm the date, courtroom, and required documents against your own paperwork before making the trip from ${city.name}, and bring the citation and any license notice with you rather than relying on what a website shows.`
-      : `Confirm which agency filed the report and what identification or case number it requires before travelling, because report-release rules differ between municipal, county, and state agencies.`,
-    localData?.data_availability_note ? localData.data_availability_note : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   const sources = [
     court ? { label: court.name, href: court.href } : null,
@@ -1113,27 +1021,18 @@ function cityGroundTruthSection({ city, region, court, licenseOffice, isDui, bas
     isDui && licenseOffice ? { label: licenseOffice.name, href: licenseOffice.href } : null,
     sheriff ? { label: sheriff.name, href: sheriff.href } : null,
     statePatrol ? { label: statePatrol.name, href: statePatrol.href } : null,
-    localData?.enforcement_snapshot?.source_url
-      ? { label: localData.enforcement_snapshot.source_name ?? "Local enforcement source", href: localData.enforcement_snapshot.source_url }
-      : null,
   ].filter((entry) => entry && entry.href);
 
   return `<section class="section" id="local-ground-truth">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">On the ground in ${escapeHtml(city.name)}</p>
-        <h2>What a ${escapeHtml(caseLabel)} case in ${escapeHtml(city.name)} actually involves.</h2>
-        <p>${escapeHtml(`The specific offices, agencies, and routing for ${city.name}, not general ${region.state} background.`)}</p>
+        <p class="eyebrow">Local reference sheet</p>
+        <h2>Which offices and agencies are relevant in ${escapeHtml(city.name)}?</h2>
+        <p>${escapeHtml(`These are reference points for a ${caseLabel} matter in ${city.name}. Your citation, notice, or report controls the actual agency, county, court, date, and location.`)}</p>
       </div>
       <dl class="local-facts">${facts
         .map((entry) => `<div><dt>${escapeHtml(entry[0])}</dt><dd>${escapeHtml(entry[1])}</dd></div>`)
         .join("")}</dl>
-      <div class="local-detail">
-        <article><h3>Where each step happens</h3><p>${escapeHtml(geography)}</p></article>
-        <article><h3>Who holds the report</h3><p>${escapeHtml(recordsPath)}</p></article>
-        <article><h3>County routing</h3><p>${escapeHtml(routing)}</p></article>
-        <article><h3>Before you make the trip</h3><p>${escapeHtml(beforeTravel)}</p></article>
-      </div>
       ${sourceChips(sources, "Local references")}
     </div>
   </section>`;
@@ -1644,11 +1543,11 @@ const DUI_SENTENCING = {
       ["Level Five", "$200", "24 hours to 60 days", "NCGS 20-179(k)"],
     ],
     caption:
-      "North Carolina does not assign a punishment level by offense number. The judge weighs grossly aggravating, aggravating, and mitigating factors at sentencing, and that weighing sets the level. A prior impaired-driving conviction counts as a grossly aggravating factor only if it occurred within seven years before the date of the current offense (NCGS 20-179(c)(1)). An alcohol concentration of 0.15 or more, or gross impairment, is an aggravating factor under NCGS 20-179(d)(1).",
+      "North Carolina does not assign a punishment level by offense number. The judge weighs grossly aggravating, aggravating, and mitigating factors at sentencing, and that weighing sets the level. Under NCGS 20-179(c)(1), a qualifying prior impaired-driving conviction can count if it occurred within seven years before the current offense or after the current offense but before or contemporaneously with sentencing; the statute also addresses a specified remand situation. An alcohol concentration of 0.15 or more, or gross impairment, is an aggravating factor under NCGS 20-179(d)(1).",
     notes: [
       [
-        "Civil revocation is 30 days",
-        "A pretrial civil revocation under NCGS 20-16.5 runs 30 days when no other offenses are pending. If the license is not surrendered within five working days, the period becomes 45 days. A $100 fee must be paid before the license is returned, and that fee is waived only if a magistrate or judge rescinds the revocation.",
+        "Civil revocation is usually at least 30 days",
+        "When a judicial official enters the order while the person is present, NCGS 20-16.5(e) sets a minimum 30-day revocation and directs the clerk to issue a pick-up order if the license is not surrendered within five working days. The 45-day period applies to the mailed-order procedure in subsection (f) when surrender or proof of no current license occurs late. Pending impaired-driving matters can extend the period. A $100 fee generally applies before return unless a magistrate or judge rescinds the revocation.",
       ],
       [
         "Refusal is a separate 12-month revocation",
@@ -1674,8 +1573,8 @@ const DUI_SENTENCING = {
       "Offense classes come from RSMo 577.010.2. Imprisonment terms come from RSMo 558.011 and fine maximums from RSMo 558.002. The offender labels are statutory definitions based on the number and type of prior intoxication-related traffic offenses, not informal descriptions.",
     notes: [
       [
-        "You have 15 days to request a hearing",
-        "A person who receives a notice of suspension or revocation may request a review of the Department of Revenue's determination at a hearing within fifteen days of receiving the notice (RSMo 302.530.1). This deadline runs separately from anything happening in criminal court.",
+        "The notice determines the review route",
+        "For an over-limit action under RSMo 302.505, RSMo 302.530.1 allows fifteen days after receipt of the notice to request a Department of Revenue administrative hearing. An alleged refusal follows a different route under RSMo 302.574: the notice includes a right to file a petition for review in the circuit or associate division for the county where the arrest or stop occurred.",
       ],
       [
         "Two cases, two timelines",
@@ -1702,7 +1601,7 @@ const DUI_SENTENCING = {
     notes: [
       [
         "The suspension starts on day 46",
-        "A statutory summary suspension takes effect on the 46th day following the date notice was given (625 ILCS 5/11-501.1(g)). That gap is the window in which a petition to rescind is normally filed in the same circuit court handling the DUI case.",
+        "A statutory summary suspension takes effect on the 46th day following the date notice was given (625 ILCS 5/11-501.1(g)). The Illinois Secretary of State DUI Fact Book says a judicial hearing may be requested within 90 days after the notice date and that the request does not stop the suspension from taking effect.",
       ],
       [
         "Suspension length depends on test versus refusal",
@@ -1727,6 +1626,7 @@ function statuteSources(region) {
       { label: "625 ILCS 5/6-208.1 (suspension periods)", href: "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K6-208.1.htm" },
       { label: "625 ILCS 5/11-501.1 (summary suspension)", href: "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-501.1.htm" },
       { label: "730 ILCS 5/5-4.5-55 (Class A misdemeanor)", href: "https://www.ilga.gov/documents/legislation/ilcs/documents/073000050K5-4.5-55.htm" },
+      { label: "Illinois Secretary of State DUI Fact Book", href: "https://www.ilsos.gov/publications/pdf_publications/dsd_a118.pdf" },
     ];
   }
 
@@ -1735,7 +1635,9 @@ function statuteSources(region) {
       { label: "RSMo 577.010 (driving while intoxicated)", href: "https://revisor.mo.gov/main/OneSection.aspx?section=577.010" },
       { label: "RSMo 558.011 (imprisonment terms)", href: "https://revisor.mo.gov/main/OneSection.aspx?section=558.011" },
       { label: "RSMo 558.002 (fines)", href: "https://revisor.mo.gov/main/OneSection.aspx?section=558.002" },
+      { label: "RSMo 302.505 (over-limit action)", href: "https://revisor.mo.gov/main/OneSection.aspx?section=302.505" },
       { label: "RSMo 302.530 (administrative hearing)", href: "https://revisor.mo.gov/main/OneSection.aspx?section=302.530" },
+      { label: "RSMo 302.574 (refusal review)", href: "https://revisor.mo.gov/main/OneSection.aspx?section=302.574" },
     ];
   }
 
@@ -1752,22 +1654,22 @@ function impliedConsentCards(region) {
     return [
       ["Test at 0.08 or more", "First offender: 6-month statutory summary suspension. Not a first offender: 1 year (625 ILCS 5/6-208.1(a)(2), (a)(4))."],
       ["Refusal", "First offender: 12-month suspension. Not a first offender: 3 years (625 ILCS 5/6-208.1(a)(1), (a)(3))."],
-      ["Effective on day 46", "The suspension takes effect on the 46th day following the date notice was given (625 ILCS 5/11-501.1(g)), which is the window for a petition to rescind."],
-      ["Refusal blocks the MDDP", "A first offender who refused testing is not eligible for a monitoring device driving permit and must wait one year before applying for reinstatement or a restricted permit (625 ILCS 5/6-208.1(e))."],
+      ["Day 46 and judicial review", "The suspension takes effect on the 46th day after notice. The Illinois Secretary of State DUI Fact Book says a judicial hearing may be requested within 90 days after the notice date; requesting one does not delay the suspension."],
+      ["First-offender MDDP eligibility", "After an ordinary chemical-test refusal, an otherwise eligible first offender may obtain an MDDP and must drive only a vehicle equipped with a BAIID, subject to the program rules described by the Illinois Secretary of State."],
     ];
   }
 
   if (region.stateCode === "MO") {
     return [
-      ["15-day hearing deadline", "A request to review the Department of Revenue's determination must be made within fifteen days of receiving the notice (RSMo 302.530.1)."],
+      ["Over-limit administrative hearing", "For an action under RSMo 302.505, a request for a Department of Revenue administrative hearing must be made within fifteen days after receipt of the notice (RSMo 302.530.1)."],
       ["BAC threshold", "The general per se alcohol threshold is 0.08% BAC."],
-      ["Refusal", "Refusal creates a separate license revocation and can be raised in the criminal case depending on the facts."],
+      ["Refusal petition", "A refusal notice follows RSMo 302.574 and includes the right to seek review in the circuit or associate division for the county where the arrest or stop occurred."],
       ["Two separate cases", "The criminal DWI case and the Department of Revenue license case move on different timelines and are decided separately."],
     ];
   }
 
   return [
-    ["30-day civil revocation", "A pretrial civil revocation under NCGS 20-16.5 runs 30 days with no other offenses pending, or 45 days if the license is not surrendered within five working days."],
+    ["Civil revocation procedure", "An in-person order under NCGS 20-16.5(e) generally carries at least 30 days and can produce a pick-up order after a late surrender. The 45-day period applies to a late surrender or appearance under the mailed-order procedure in subsection (f)."],
     ["$100 to get the license back", "NCGS 20-16.5(j) requires a $100 fee before the license is returned, waived only if a magistrate or judge rescinds the revocation."],
     ["Refusal is 12 months", "A willful refusal triggers a 12-month NCDMV revocation effective on the 30th calendar day after the order is mailed (NCGS 20-16.2(d))."],
     ["Alcohol concentration", "The general per se threshold is 0.08. A result of 0.15 or more is a separate aggravating factor at sentencing (NCGS 20-179(d)(1))."],
@@ -1807,7 +1709,7 @@ function duiDeadlineCards(region, court) {
       {
         label: "Day 46 after notice",
         title: "The statutory summary suspension takes effect",
-        body: "625 ILCS 5/11-501.1(g) sets the effective date on the 46th day following the date notice was given. The 45 days before that are the practical window for filing a petition to rescind in the same circuit court handling the DUI case. The suspension itself runs 6 months for a first offender who tested at 0.08 or more, and 12 months for a first offender who refused.",
+        body: "625 ILCS 5/11-501.1(g) sets the effective date on the 46th day following the date notice was given. The Illinois Secretary of State DUI Fact Book says a person may request a judicial hearing within 90 days after the notice date. The suspension still begins on day 46 unless the court rescinds it; filing the request does not stay it.",
       },
       {
         label: "First court date",
@@ -1825,9 +1727,9 @@ function duiDeadlineCards(region, court) {
   if (region.stateCode === "MO") {
     return [
       {
-        label: "15 days after notice",
-        title: "Request a Missouri DOR hearing",
-        body: "RSMo 302.530.1 allows a person who receives a notice of suspension or revocation to request a review at a hearing within fifteen days of receiving that notice. This is a hard deadline on the license case and it runs whether or not anything has happened yet in criminal court.",
+        label: "Read the DOR notice immediately",
+        title: "Identify the Missouri license-review route",
+        body: "For an over-limit action under RSMo 302.505, RSMo 302.530.1 allows fifteen days after receipt of the notice to request a DOR administrative hearing. An alleged refusal follows a different route under RSMo 302.574: the notice provides a right to file a petition for review in the circuit or associate division for the county where the arrest or stop occurred.",
       },
       {
         label: "First court date",
@@ -1844,9 +1746,9 @@ function duiDeadlineCards(region, court) {
 
   return [
     {
-      label: "First 5 working days",
-      title: "Surrender the license or the revocation grows to 45 days",
-      body: "The pretrial civil revocation under NCGS 20-16.5 is 30 days when no other offenses are pending. If the license is not surrendered within five working days, subsection (f) extends the period to 45 days. A $100 fee under subsection (j) must be paid before the license is returned unless a magistrate or judge rescinds the revocation.",
+      label: "Read the revocation order",
+      title: "Follow the surrender instructions on the order",
+      body: "Under NCGS 20-16.5(e), an order entered while the person is present generally carries at least a 30-day revocation and a late surrender can trigger a pick-up order. The 45-day period applies to the mailed-order procedure in subsection (f) when surrender or proof of no current license occurs late. Pending impaired-driving matters can extend the period.",
     },
     {
       label: "First court date",
@@ -1880,7 +1782,7 @@ function missouriDwiAdministrativeHearingSection({ city, region, court, basics }
   const roads = cityRoadContext(city, true);
   const roadPhrase = roads.length ? ` local roads such as ${listPhrase(roads.slice(0, 4))},` : "";
   const questions = [
-    `Does the 15-day Missouri DOR hearing issue apply to my ${city.name} arrest paperwork?`,
+    `Does my ${city.name} paperwork show an over-limit action under RSMo 302.505 or a refusal action under RSMo 302.574?`,
     `How does the DOR license track connect to my ${court.name} court date?`,
     "What should I bring to a lawyer: Form 2385, ticket, test paperwork, bond paperwork, and tow records?",
     "Could a restricted driving privilege, SATOP, ignition interlock, or reinstatement requirement apply?",
@@ -1897,7 +1799,7 @@ function missouriDwiAdministrativeHearingSection({ city, region, court, basics }
       </div>
       <div class="card-grid three-up">
         <article class="info-card"><h3>Two tracks can move at once</h3><p>${escapeHtml(`The court case may be assigned through ${court.name}, while the license issue may be handled through the Missouri Department of Revenue.`)}</p></article>
-        <article class="info-card"><h3>15-day hearing issue</h3><p>The Missouri DOR describes a short hearing-request window for administrative alcohol actions. Review the notice quickly and do not assume the first court date protects the license issue.</p></article>
+        <article class="info-card"><h3>The notice controls the review route</h3><p>An over-limit Form 2385 action carries a 15-day administrative-hearing request period. A refusal notice instead provides a circuit-court petition-for-review route under RSMo 302.574.</p></article>
         <article class="info-card"><h3>Restricted driving questions</h3><p>Restricted driving privileges, SATOP, insurance proof, ignition interlock, reinstatement fees, or other DOR requirements can become separate practical issues.</p></article>
       </div>
       <div class="split-grid narrow-split">
@@ -2010,7 +1912,7 @@ function quickActionCards({ city, region, court, licenseOffice, isDui, basics })
       region.stateCode === "IL"
         ? "Check the 46-day suspension clock"
         : region.stateCode === "MO"
-          ? "Check the 15-day DOR hearing window"
+          ? "Check the DOR notice and review route"
           : "Check civil revocation timing";
 
     return [
@@ -2623,7 +2525,7 @@ function rankingOpportunitySection(city, region, isDui, basics) {
       eyebrow: "Administrative hearing focus",
       title: "Nixa DWI administrative hearing and lawyer questions.",
       intro:
-        "A Nixa DWI arrest can create a criminal court issue and a separate Missouri Department of Revenue license issue. The DOR says a Form 2385 hearing request is tied to a 15-day deadline, so drivers often look for administrative-hearing guidance before the first court date feels settled. A lawyer conversation should cover both the Christian County court path and the DOR license track.",
+        "A Nixa DWI arrest can create a criminal court issue and a separate Missouri Department of Revenue license issue. An over-limit Form 2385 action carries a 15-day administrative-hearing request period; an alleged refusal follows the RSMo 302.574 circuit-court petition route. A lawyer conversation should cover both the Christian County court path and the applicable DOR track.",
       cards: [
         [
           "DOR track",
@@ -3895,11 +3797,11 @@ function coreDuiFaqs(city, region, basics, court) {
       },
       {
         q: `Can I still drive after a DUI arrest in Illinois?`,
-        a: `Usually yes, for a short period. The statutory summary suspension does not begin until the 46th day after notice (625 ILCS 5/11-501.1(g)), and the officer issues a receipt that permits driving during that window. A first offender who refused testing is not eligible for a monitoring device driving permit and must wait one year before applying for reinstatement or a restricted permit (625 ILCS 5/6-208.1(e)).`,
+        a: `The statutory summary suspension begins on the 46th day after notice (625 ILCS 5/11-501.1(g)). The Illinois Secretary of State DUI Fact Book states that after an ordinary chemical-test refusal, an otherwise eligible first offender may obtain an MDDP and must drive only a vehicle equipped with a BAIID, subject to program rules. Confirm actual status and eligibility with the Secretary of State before driving.`,
       },
       {
         q: `What is the deadline to fight the suspension?`,
-        a: `A petition to rescind the statutory summary suspension is filed in the same circuit court handling the DUI case, and the practical window is the 45 days before the suspension takes effect on day 46. Waiting until the first court date can mean the suspension has already started.`,
+        a: `The Illinois Secretary of State DUI Fact Book says a person may request a judicial hearing within 90 days after the notice date. The request is filed in the circuit court, but it does not stay the suspension. The suspension still begins on day 46 unless the court rescinds it.`,
       },
       {
         q: `Does a prior DUI make a new ${place} case worse?`,
@@ -3907,7 +3809,7 @@ function coreDuiFaqs(city, region, basics, court) {
       },
       {
         q: `Do I need a lawyer for a first DUI?`,
-        a: `Illinois DUI runs as two cases at once with different deadlines: the criminal case in ${court.name} and the Secretary of State suspension that starts on day 46. Legal advice is strongly recommended before the first court date, particularly because the window to challenge the suspension can close while the criminal case is still early.`,
+        a: `Illinois DUI creates a criminal case in ${court.name} and a Secretary of State license action. The suspension can start on day 46 even though the DUI Fact Book allows a judicial-hearing request within 90 days after notice, because the request does not stay the suspension. A lawyer can evaluate both tracks and the facts before deadlines pass.`,
       },
       {
         q: `Which court handles a DUI in ${place}?`,
@@ -3928,11 +3830,11 @@ function coreDuiFaqs(city, region, basics, court) {
       },
       {
         q: `How long do I have to request a hearing after a DWI in ${place}?`,
-        a: `Fifteen days. RSMo 302.530.1 lets a person who receives a notice of suspension or revocation request a review at a hearing within fifteen days of receiving that notice. This deadline runs on the Department of Revenue license case and does not wait for anything to happen in criminal court.`,
+        a: `The answer depends on the notice. For an over-limit action under RSMo 302.505, RSMo 302.530.1 allows fifteen days after receipt of the notice to request a DOR administrative hearing. An alleged refusal follows a different route under RSMo 302.574: the notice includes a right to file a petition for review in the circuit or associate division for the county where the arrest or stop occurred.`,
       },
       {
         q: `Can I still drive after a DWI arrest in Missouri?`,
-        a: `That depends on the notice you received and whether a hearing was requested within the 15-day window. Because the license case and the criminal case move on separate timelines, driving status is controlled by Department of Revenue records rather than by the court date. Confirm status with DOR before assuming you are still licensed.`,
+        a: `That depends on the notice and the DOR record. An over-limit notice and a refusal notice use different review procedures. Under RSMo 302.574, a refusal notice includes a temporary permit valid for fifteen days and notice of the right to file a circuit-court petition for review. Confirm current status with DOR before driving.`,
       },
       {
         q: `Is a DWI in ${place} handled in city court or county court?`,
@@ -3944,7 +3846,7 @@ function coreDuiFaqs(city, region, basics, court) {
       },
       {
         q: `Do I need a lawyer for a first DWI?`,
-        a: `Missouri DWI runs as two separate cases with deadlines that do not line up: the criminal case connected to ${court.name} and the Department of Revenue license case with its 15-day hearing window. Legal advice is strongly recommended before either deadline passes, because resolving one case does not resolve the other.`,
+        a: `Missouri DWI can create a criminal case connected to ${court.name} and a Department of Revenue license action. The review route depends on the notice: an over-limit action can use the RSMo 302.530 administrative hearing, while an alleged refusal uses the RSMo 302.574 circuit-court petition route. A lawyer can evaluate both tracks before the applicable deadlines pass.`,
       },
       {
         q: `What is the legal limit in Missouri?`,
@@ -3962,9 +3864,9 @@ function coreDuiFaqs(city, region, basics, court) {
       q: `Will I go to jail for a DWI in ${place}?`,
       a: `Every North Carolina sentencing level carries a jail minimum on paper, from 24 hours at Level Five up to 30 days at Level One and 12 months at Aggravated Level One (NCGS 20-179). Levels Three, Four, and Five commonly allow the minimum to be served through conditions the judge sets rather than straight time, but which level applies is decided at sentencing after the judge weighs the statutory factors.`,
     },
-    {
-      q: `How long will I lose my license after a DWI in ${place}?`,
-      a: `The pretrial civil revocation under NCGS 20-16.5 is 30 days when no other offenses are pending, or 45 days if the license is not surrendered within five working days. A separate 12-month revocation applies if a willful refusal is alleged (NCGS 20-16.2(d)). A conviction can carry its own longer revocation on top of these.`,
+      {
+        q: `How long will I lose my license after a DWI in ${place}?`,
+        a: `Under NCGS 20-16.5(e), an in-person civil-revocation order generally runs at least 30 days when no other qualifying matters are pending; a late surrender can trigger a pick-up order. The 45-day period applies to the mailed-order procedure in subsection (f) when surrender or proof of no current license occurs late. A separate 12-month NCDMV revocation applies if a willful refusal is sustained under NCGS 20-16.2(d), and a conviction can add its own revocation.`,
     },
     {
       q: `Can I still drive after a DWI arrest in North Carolina?`,
@@ -3974,9 +3876,9 @@ function coreDuiFaqs(city, region, basics, court) {
       q: `Can a DWI in ${place} be dismissed?`,
       a: `A dismissal turns on specific, checkable things rather than on general argument: whether the stop had a lawful basis, whether the arrest was supported, how the chemical analysis was administered and recorded, whether the officer and any witnesses are available, and what the video shows. A lawyer reviews the stop, the arrest, the testing paperwork, and the court file to see which of those are actually in play.`,
     },
-    {
-      q: `Does a prior DWI make a new ${place} case worse?`,
-      a: `Yes, but the timing matters. A prior impaired-driving conviction counts as a grossly aggravating factor only if it occurred within seven years before the date of the current offense (NCGS 20-179(c)(1)). Grossly aggravating factors are what push a case into the higher sentencing levels with their larger fines and longer minimum terms.`,
+      {
+        q: `Does a prior DWI make a new ${place} case worse?`,
+        a: `Yes, but the timing matters. Under NCGS 20-179(c)(1), a qualifying prior impaired-driving conviction can count if it occurred within seven years before the current offense or after the current offense but before or contemporaneously with sentencing; the statute also addresses a specified remand situation. Grossly aggravating factors can push a case into higher sentencing levels with larger fines and longer minimum terms.`,
     },
     {
       q: `What happens if my BAC was over 0.15?`,
@@ -4604,7 +4506,7 @@ function cityToc(isDui, region, hasLocalDuiData = false, hasRankingOpportunity =
     [`When to call ${isDui ? "a" : "an"} ${lawyerLabel}`, "#when-to-call-lawyer"],
     ...(hasRankingOpportunity ? [["Search context", "#ranking-opportunity"]] : []),
     ...(isDui && region.stateCode === "MO" ? [["MO DWI hearing", "#missouri-admin-hearing"]] : []),
-    ["On the ground locally", "#local-ground-truth"],
+    ["Local reference sheet", "#local-ground-truth"],
     ["Why this city differs", "#city-difference"],
     ["Local directory", "#directory"],
     ["Map", "#map"],
@@ -5039,7 +4941,7 @@ function pageShell({ title, description, body, active = "", route = "/", schema 
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>General legal information for local court, license, claims, and city agency research.</p>
-        <p><a href="/dui/locations/">DUI/DWI city guides</a> | <a href="/personal-injury/locations/">Injury city guides</a> | <a href="/editorial-standards/">Editorial Standards</a> | <a href="/contact/">Contact</a> | <a href="/terms/">Terms</a> | <a href="/privacy/">Privacy</a></p>
+        <p><a href="/dui/locations/">DUI/DWI city guides</a> | <a href="/personal-injury/locations/">Injury city guides</a> | <a href="/editorial-standards/">Editorial Standards</a> | <a href="/sponsorships/">Sponsorships</a> | <a href="/contact/">Contact</a> | <a href="/terms/">Terms</a> | <a href="/privacy/">Privacy</a></p>
         <p>&copy; ${siteData.year} ${siteData.siteName} | ${siteData.domain}</p>
       </div>
     </footer>
@@ -6307,16 +6209,16 @@ const resourcePages = {
   "/resources/missouri-dwi-administrative-hearing/": {
     title: "Missouri DWI Administrative Hearing Guide",
     description:
-      "Missouri DWI administrative hearing resource covering Form 2385, the Department of Revenue license track, 15-day hearing requests, and official DOR sources.",
+      "Missouri DWI resource distinguishing over-limit Form 2385 hearings from refusal petition-for-review proceedings, with official DOR sources.",
     body: resourcePage({
       eyebrow: "Missouri DWI resource",
       title: "Missouri DWI administrative hearing guide.",
       intro:
-        "A Missouri DWI arrest can create two separate tracks: the criminal case and the Department of Revenue driver-license process. This resource explains the DOR administrative hearing path so readers know why license paperwork should be reviewed quickly.",
+        "A Missouri DWI arrest can create a criminal case and a Department of Revenue driver-license action. For an over-limit Form 2385 action, the DOR provides an administrative-hearing route. An alleged refusal follows the separate RSMo 302.574 circuit-court petition route.",
       cards: [
         ["Separate DOR track", "The Missouri Department of Revenue explains that administrative license action can move separately from the criminal ticket or court case."],
-        ["Form 2385 deadline", "The DOR states that a written administrative hearing request tied to Form 2385 has a 15-day timing requirement."],
-        ["Hearing format", "DOR materials explain that administrative alcohol hearings may be scheduled in person or by telephone depending on the request and circumstances."],
+        ["Over-limit Form 2385 deadline", "The DOR states that a written administrative hearing request for an over-limit Form 2385 action must be received or postmarked within 15 days after the notice date."],
+        ["Refusal follows another route", "A refusal revocation is challenged through a petition for review in the circuit or associate division for the county where the arrest or stop occurred under RSMo 302.574."],
       ],
       bullets: [
         "Find the Notice of Suspension/Revocation of Driving Privilege, commonly referenced as Form 2385.",
@@ -6341,12 +6243,12 @@ const resourcePages = {
   "/resources/missouri-dwi-administrative-hearing-lawyer-questions/": {
     title: "Missouri DWI Administrative Hearing Lawyer Questions",
     description:
-      "Missouri DWI resource covering Form 2385, 15-day hearing timing, restricted driving questions, and DOR license consequences.",
+      "Missouri DWI lawyer questions covering the over-limit Form 2385 hearing route, refusal petitions, restricted driving, and DOR consequences.",
     body: resourcePage({
       eyebrow: "Missouri DWI resource",
       title: "Missouri DWI administrative hearing lawyer questions.",
       intro:
-        "Missouri DWI cases often create urgent questions about administrative hearings, license deadlines, and whether the court case is the only problem to solve. This resource gives readers neutral questions to ask before a missed DOR license deadline turns into a larger problem.",
+        "Missouri DWI cases can create urgent questions about license deadlines and whether the court case is the only problem to solve. The first question is which notice applies: an over-limit Form 2385 action uses a DOR administrative hearing, while an alleged refusal uses the RSMo 302.574 circuit-court petition route.",
       cards: [
         ["Ask about the DOR deadline", "A Missouri DWI arrest can create a Department of Revenue license issue that moves separately from the criminal court date."],
         ["Ask about Form 2385", "The notice paperwork can control how and when an administrative hearing request should be made."],
@@ -6354,7 +6256,7 @@ const resourcePages = {
         ["Ask about court coordination", "A lawyer may need to review how the license issue, municipal or circuit court case, police reports, testing records, and plea decisions fit together."],
       ],
       bullets: [
-        "Does the 15-day DOR hearing request window apply to this notice?",
+        "Is this an over-limit Form 2385 action with a 15-day DOR hearing-request period, or an alleged refusal with a circuit-court petition route?",
         "What happens if the administrative hearing is not requested on time?",
         "Could a restricted driving privilege or ignition interlock issue apply?",
         "What documents should be gathered before the first lawyer consultation?",
@@ -7660,6 +7562,12 @@ function securityHeadersFile() {
 function redirectsFile() {
   return `/claim-sponsorship/ /sponsorships/ 301
 /claim-sponsorship /sponsorships/ 301
+/advertise/ /sponsorships/ 301
+/advertise /sponsorships/ 301
+/sponsor/ /sponsorships/ 301
+/sponsor /sponsorships/ 301
+/sponsorship/ /sponsorships/ 301
+/sponsorship /sponsorships/ 301
 `;
 }
 

@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "serve": "node server.mjs",
-    "validate:dataforseo": "node scripts/validate-dataforseo-refresh.mjs"
+    "validate:dataforseo": "node scripts/validate-dataforseo-refresh.mjs",
+    "validate:statutory-content": "node scripts/validate-statutory-local-content.mjs"
   }
 }
